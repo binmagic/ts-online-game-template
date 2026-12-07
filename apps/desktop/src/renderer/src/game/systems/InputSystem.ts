@@ -1,3 +1,12 @@
+/**
+ * [INPUT]: 依赖 phaser 的键盘输入 API，依赖 @repo/core-game 的 WS_EVENT 与 InputPayload（与服务端 zod schema 同源），
+ *          依赖 ../EventBus 开设置面板，依赖注入的 Game 场景访问 roomSystem
+ * [OUTPUT]: 对外提供 InputSystem 类（setupInputSystem / processInput）
+ * [POS]: systems 的输入采集端。封装带单调递增 seq 的 InputPayload 发给服务端，**同时把 payload 返回**给
+ *        Game.fixedTick 交由 PlayerSystem 做本地预测——同一份输入既上行又本地跑，这是 CSP 的起点。
+ *        seq 必须每次恰好 +1，服务端会拒绝跳跃
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import { WS_EVENT, type InputPayload } from '@repo/core-game';
 import type { Game } from '../scenes/Game';

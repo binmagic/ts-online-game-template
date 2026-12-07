@@ -1,3 +1,13 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Math.Linear 做插值，依赖 @repo/core-game 的 calculateMovement/PLAYER_SIZE/FIXED_TIME_STEP
+ *          与 InputPayload、Player（别名 ServerPlayer）类型，依赖 ../objects 的 Player 与 PunchBox、../EventBus，
+ *          依赖 ./RoomSystem 的 RoomEventCallbacks 类型，依赖注入的 Game 场景
+ * [OUTPUT]: 对外提供 PlayerSystem 类（本地玩家的预测、对账与插值）
+ * [POS]: systems 中唯一做客户端预测的系统，与服务端 PlayerMovement 共享**同一个** calculateMovement——
+ *        两边算出不同结果就会持续抖动。服务端状态排队延后到下一 tick 开头才结算（pendingReconciliation），
+ *        对账只认 lastProcessedInputSeq：丢弃已确认输入、从权威坐标重放剩余输入、仅在不符时 forceMove
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import {
   calculateMovement,

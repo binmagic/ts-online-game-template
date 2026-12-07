@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "deny": ["Read(./apps/*/.env)", "Read(./apps/*/.env.local)", "Read(**/.env)"],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git tag *)",
+      "Bash(pnpm test:load:prod*)",
+      "Bash(pnpm db:deploy*)",
+      "Bash(pnpm build:mac*)",
+      "Bash(pnpm build:win*)"
+    ],
+    "allow": [
+      "Bash(pnpm check-types)",
+      "Bash(pnpm lint)",
+      "Bash(turbo ls)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm turbo run check-types --filter=!game-api 1>&2 || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}

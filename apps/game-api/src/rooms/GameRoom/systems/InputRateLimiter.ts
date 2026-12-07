@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 @repo/core-game 的 TICKS_PER_SECOND 推导桶容量与补充速率。不依赖房间，是本层唯一无需注入的系统
+ * [OUTPUT]: 对外提供 InputRateLimiter 类（consume / cleanupPlayer）
+ * [POS]: GameRoom/systems 的输入限流器，按 sessionId 维护令牌桶。只回答「允不允许」，不做踢人决定——
+ *        决定权在 PlayerInput；由 GameRoom 持有并在 cleanupPlayer 时清理
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { TICKS_PER_SECOND } from '@repo/core-game';
 
 /** Token-bucket capacity per client for `PLAYER_INPUT` messages. Short, legitimate bursts of input

@@ -1,3 +1,14 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Scene 基类，依赖 @repo/core-game 的 FIXED_TIME_STEP 与 AuthPayload，
+ *          依赖 ../../graphql 的 client 与 Desktop_GetGameResults 类型，依赖 ../EventBus、../constants 的 SCENE，
+ *          依赖 ../systems 下六个系统
+ * [OUTPUT]: 对外提供 Game 场景类（public roomSystem、sendToMainMenu、sendToGameOver）
+ * [POS]: game 层的核心编排者。setupStateListeners 把 RoomSystem 的状态回调扇出给四个系统；
+ *        update 随显示器帧率跑（30/60/120fps 不定）并累加 delta 驱动定频 fixedTick，
+ *        fixedTick 三步顺序是契约：processReconciliation → processInput → clientSidePrediction。
+ *        roomSystem 是本类唯一 public 字段，供兄弟系统与 React 侧访问
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import { FIXED_TIME_STEP, type AuthPayload } from '@repo/core-game';
 import { gql } from '@apollo/client';

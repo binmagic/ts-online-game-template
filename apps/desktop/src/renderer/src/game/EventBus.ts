@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Events.EventEmitter
+ * [OUTPUT]: 对外提供单例 EventBus 与 EVENT_BUS 事件名常量
+ * [POS]: game 层与 React 外壳之间的**单向通道（Phaser → React）**。反向调用不走这里，走 PhaserGame.tsx 暴露的
+ *        PhaserGameRef.scene。被所有 scenes/systems 发射、被 pages/Game.tsx 集中订阅
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { Events } from 'phaser';
 
 /**

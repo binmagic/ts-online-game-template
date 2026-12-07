@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Scene 基类，依赖 @repo/core-game 的 AuthPayload 类型，
+ *          依赖 ../EventBus、../objects/CustomText、../constants 的 ASSET/SCENE
+ * [OUTPUT]: 对外提供 MainMenu 场景类（含 startGame({ token })）
+ * [POS]: scenes 的开始菜单。菜单按钮经 EventBus 通知 React 开 profile/设置；而 startGame 是反向入口——
+ *        由 React 侧经 PhaserGameRef 带着认证 token 调入，从这里进 Game 场景
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import type { AuthPayload } from '@repo/core-game';
 import { EventBus, EVENT_BUS } from '../EventBus';

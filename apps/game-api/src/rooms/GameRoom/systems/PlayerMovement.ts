@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 @repo/core-game 的 calculateMovement 与 MAP_SIZE/PLAYER_SIZE，依赖 ../../../logger，
+ *          依赖注入的 GameRoom 与其模块级 RESULTS
+ * [OUTPUT]: 对外提供 PlayerMovement 类（spawnPlayer / handleInput）
+ * [POS]: GameRoom/systems 的权威位移。调用的 calculateMovement 与客户端 PlayerSystem 预测用的是**同一个函数**——
+ *        这是预测不抖的前提，改它等于同时改两端行为。另在 spawnPlayer 时登记该玩家的 RESULTS 结算条目
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { MAP_SIZE, PLAYER_SIZE, calculateMovement, type InputPayload, type Player } from '@repo/core-game';
 import { logger } from '../../../logger';
 import { RESULTS, type GameRoom } from '../index';

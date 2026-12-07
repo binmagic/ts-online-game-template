@@ -1,3 +1,12 @@
+/**
+ * [INPUT]: 依赖 @colyseus/core 的 Room 基类，依赖 @repo/core-game 的 GameRoomState/FIXED_TIME_STEP/WS_EVENT/WS_CODE，
+ *          依赖 ../../logger 的 logger、../error 的 ROOM_ERROR，依赖 ./systems 下六个子系统，
+ *          prisma 与 connectionCheckInterval 经 room options 注入（非 import，集成测试据此塞 mock）
+ * [OUTPUT]: 对外提供 GameRoom 房间类、模块级 RESULTS 结算存储
+ * [POS]: rooms 的生命周期编排者——只决定「何时调谁」，游戏规则全在 systems 内；由 app.config.ts 经 defineRoom 注册，
+ *        RESULTS 被 graphql/context.ts 读取
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { Room, type AuthContext, type Client } from '@colyseus/core';
 import { GameRoomState, FIXED_TIME_STEP, WS_EVENT, WS_CODE } from '@repo/core-game';
 import type { PrismaClient } from '../../repo/prisma-client/client';

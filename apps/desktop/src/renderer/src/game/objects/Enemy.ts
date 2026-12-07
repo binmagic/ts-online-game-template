@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: **仅依赖 phaser 类型**（import type），依赖 @repo/core-game 的 ENEMY_SIZE，依赖 ../constants 的 ASSET
+ * [OUTPUT]: 对外提供 Enemy 类（含 serverX/serverY 快照字段）
+ * [POS]: objects 的敌人视图，包装精灵 + hitbox 矩形。快照字段供 EnemySystem 逐帧插值——
+ *        状态的权威值在服务端，这里只持有「要插值到哪」
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import type * as Phaser from 'phaser';
 import { ENEMY_SIZE } from '@repo/core-game';
 import { ASSET } from '../constants';

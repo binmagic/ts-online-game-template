@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Scene 基类，依赖 @repo/core-game 的 PLAYER_FRAME_RATE/PLAYER_SIZE/ENEMY_SIZE，
+ *          依赖 ../../assets 的精灵图与音效、../objects/Player 的 PLAYER_ANIM 动画键、../constants 的 ASSET/SCENE/SOUND
+ * [OUTPUT]: 对外提供 Preloader 场景类
+ * [POS]: scenes 的资源加载阶段，带进度条。顺便注册玩家动画——帧率与切图尺寸取自共享常量而非写死，
+ *        确保动画时序与服务端的攻击时序同源
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import { PLAYER_FRAME_RATE, PLAYER_SIZE, ENEMY_SIZE } from '@repo/core-game';
 import enemy from '../../assets/evil-dude.png';

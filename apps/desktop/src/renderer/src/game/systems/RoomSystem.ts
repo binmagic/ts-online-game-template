@@ -1,3 +1,14 @@
+/**
+ * [INPUT]: 依赖 @colyseus/sdk 的 Client/Room/getStateCallbacks，依赖 @repo/core-game 的 WS_EVENT/WS_ROOM/WS_CODE、
+ *          AuthPayload 与 GameRoomState/Player/Enemy 类型（惯例别名 ServerPlayer/ServerEnemy），
+ *          依赖 ../EventBus 发 toast，依赖注入的 Game 场景做跳转，依赖 import.meta.env.VITE_WEBSOCKET_URL
+ * [OUTPUT]: 对外提供 RoomSystem 类与 RoomEventCallbacks 接口
+ * [POS]: systems 中**唯一持有 Colyseus 连接**的系统，故是 Game 场景上唯一的 public 字段，兄弟系统一律经
+ *        this.scene.roomSystem.room 访问。职责三层：加入与重连（先试存储的 token，失败回落 joinOrCreate；
+ *        除 SDK 自带自动重连外另有一套指数退避）、把状态变更翻译成 RoomEventCallbacks 回调转发出去
+ *        （它不知道玩家与敌人的存在）、按 WS_CODE 决定离开后的去向
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { Client, getStateCallbacks, type Room } from '@colyseus/sdk';
 import {
   WS_EVENT,

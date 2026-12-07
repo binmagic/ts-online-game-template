@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Scene 基类与 Scale 事件，依赖 ../../assets/bg.png，依赖 ../constants 的 ASSET/SCENE
+ * [OUTPUT]: 对外提供 Boot 场景类
+ * [POS]: scenes 的第一个场景。Boot 自身没有进度条，所以只加载 Preloader 要用的极小资源（背景图），
+ *        随后交给 Preloader 加载全部游戏资源
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import background from '../../assets/bg.png';
 import { ASSET, SCENE } from '../constants';

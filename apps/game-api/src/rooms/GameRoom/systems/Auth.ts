@@ -1,3 +1,12 @@
+/**
+ * [INPUT]: 依赖 @colyseus/core 的 ServerError/CloseCode，依赖 @repo/core-game 的 Player schema、
+ *          WS_CODE/WS_EVENT 与超时常量，依赖 ../../../auth/jwt 的 validateJwt、../../../logger、../../error 的 ROOM_ERROR，
+ *          依赖注入的 GameRoom（经它访问 state、clients、prisma、clock）
+ * [OUTPUT]: 对外提供 Auth 类与 AuthResult 接口
+ * [POS]: GameRoom/systems 中最重的系统，连接生命周期的唯一权威——入场鉴权、一账号一连接、重连窗口、token 续签、
+ *        活跃度巡检。kickClient() 是全房间统一的踢人出口，被所有兄弟系统调用
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { ServerError, CloseCode, type AuthContext, type Client } from '@colyseus/core';
 import {
   WS_CODE,

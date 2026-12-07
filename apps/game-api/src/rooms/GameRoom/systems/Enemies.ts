@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 nanoid 生成敌人 id，依赖 @repo/core-game 的 Enemy schema、calculateMovement 与
+ *          MAP_SIZE/ENEMY_SIZE/ENEMY_SPAWN_RATE/MAX_ENEMIES，依赖注入的 GameRoom 读写 state.enemies
+ * [OUTPUT]: 对外提供 Enemies 类（spawnEnemy / moveEnemy）
+ * [POS]: GameRoom/systems 的敌人生成与游走，由房间 fixedTick 在玩家处理之后调用；复用与玩家同一个 calculateMovement，
+ *        但敌人无需预测，故客户端只做快照插值
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { nanoid } from 'nanoid';
 import {
   MAP_SIZE,

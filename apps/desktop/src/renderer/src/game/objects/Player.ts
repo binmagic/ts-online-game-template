@@ -1,3 +1,12 @@
+/**
+ * [INPUT]: **仅依赖 phaser 类型**（import type），依赖 @repo/core-game 的 ATTACK_DAMAGE__DELAY 与 EntityPosition，
+ *          依赖 ../constants 的 ASSET/SOUND、./CustomText
+ * [OUTPUT]: 对外提供 Player 类与 PLAYER_ANIM 动画键常量
+ * [POS]: objects 的玩家视图，包装精灵 + 名字文字 + 音效（不继承 Phaser 对象）。move 接收目标坐标与移动意图驱动
+ *        动画朝向，forceMove 供对账纠偏。被 PlayerSystem（本地）与 RemotePlayerSystem（远程）共用，
+ *        PLAYER_ANIM 被 Preloader 注册动画时消费
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import type * as Phaser from 'phaser';
 import { ATTACK_DAMAGE__DELAY, type EntityPosition } from '@repo/core-game';
 import { ASSET, SOUND } from '../constants';

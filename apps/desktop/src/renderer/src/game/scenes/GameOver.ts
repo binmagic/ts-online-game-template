@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Scene 基类，依赖 ../../graphql 的 Desktop_GetGameResultsQuery 类型，
+ *          依赖 ../EventBus、../objects/CustomText、../constants 的 ASSET/SCENE
+ * [OUTPUT]: 对外提供 GameOver 场景类
+ * [POS]: scenes 的结算画面。结算数据由 Game 场景经 GraphQL 查好后作为场景参数传入——不走 WebSocket，
+ *        因为它是一次性请求而非实时状态
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import type { Desktop_GetGameResultsQuery } from '../../graphql';
 import { EventBus, EVENT_BUS } from '../EventBus';

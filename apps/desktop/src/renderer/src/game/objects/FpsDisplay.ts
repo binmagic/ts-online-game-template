@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 phaser 的 GameObjects.Graphics 与 Scale 事件，依赖 ./CustomText
+ * [OUTPUT]: 对外提供 FpsDisplay 类
+ * [POS]: objects 的帧率显示。自行累计帧数与耗时算 FPS，由 Game 场景每帧喂 delta（不自建计时器）；
+ *        被 UISystem 持有并暴露给场景
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import { CustomText } from './CustomText';
 

@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Math.Linear，依赖 ../objects/Enemy，依赖 ./RoomSystem 的 RoomEventCallbacks 类型，
+ *          依赖注入的 Game 场景
+ * [OUTPUT]: 对外提供 EnemySystem 类
+ * [POS]: systems 中最简的快照插值范例（新增系统照它抄）。敌人由服务端权威生成与移动，客户端只存 serverX/serverY
+ *        并每帧 lerp，不做预测也不做碰撞判定
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import { Enemy } from '../objects/Enemy';
 import type { Game } from '../scenes/Game';

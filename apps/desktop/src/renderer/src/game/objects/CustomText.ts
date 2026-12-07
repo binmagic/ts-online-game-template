@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 phaser 的 GameObjects.Text 基类与 Tweens
+ * [OUTPUT]: 对外提供 CustomText 类（链式 API：bounce / typeWriter / makeButton / fadeIn / fadeOut）
+ * [POS]: objects 中**唯一继承 Phaser 对象的类**（其余皆包装）——因为它要的正是 Text 的渲染行为。
+ *        全层文字都该走它而非裸用 scene.add.text；被所有场景、UISystem、Player、FpsDisplay、PingDisplay 消费
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 
 /** Applies a default style to the text. Can also add animations and interactions. */

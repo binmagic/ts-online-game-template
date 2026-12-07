@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 phaser 的 Math.Linear，依赖 ../objects 的 Player 与 PunchBox，
+ *          依赖 ./RoomSystem 的 RoomEventCallbacks 类型，依赖注入的 Game 场景
+ * [OUTPUT]: 对外提供 RemotePlayerSystem 类
+ * [POS]: systems 的其他玩家渲染。与 PlayerSystem 的关键差别是**不做预测**——只把服务端值存成 serverX/serverY
+ *        快照，每帧朝它 lerp（速率乘 delta 以脱离帧率）。预测只对本地输入有意义，远程玩家的输入我们看不到
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import { Player } from '../objects/Player';
 import { PunchBox } from '../objects/PunchBox';

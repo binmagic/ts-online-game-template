@@ -13,3 +13,4 @@ dist-ssr
 coverage
 .rollup.cache
 prisma-client
+.claude/settings.local.json

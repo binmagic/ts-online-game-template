@@ -1,3 +1,12 @@
+/**
+ * [INPUT]: 依赖 @repo/core-game 的 InputSchema（zod 校验入站载荷）、FIXED_TIME_STEP、WS_EVENT/WS_CODE 与 Player 类型，
+ *          依赖 ../../error 的 ROOM_ERROR，依赖注入的 GameRoom（经它拿 state、auth.kickClient、inputRateLimiter）
+ * [OUTPUT]: 对外提供 PlayerInput 类（setupPlayerInputHandler / processPlayerInput）
+ * [POS]: GameRoom/systems 的输入守门人，WS_EVENT.PLAYER_INPUT 的唯一入口。分层拒绝：无玩家→踢、zod 失败→踢、
+ *        seq 倒退→静默丢、seq 跳跃→踢、限流→丢但仍推进 lastReceivedSeq 以保序。
+ *        出队后由房间 fixedTick 把输入交给 PlayerMovement 与 PlayerCombat
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import {
   FIXED_TIME_STEP,
   WS_EVENT,

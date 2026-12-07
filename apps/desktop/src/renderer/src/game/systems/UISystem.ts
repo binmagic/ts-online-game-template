@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 phaser 的 GameObjects 与 Scale 事件，依赖 @repo/core-game 的 MAP_SIZE，
+ *          依赖 ../objects 的 CustomText/FpsDisplay/PingDisplay、../constants 的 ASSET，依赖注入的 Game 场景
+ * [OUTPUT]: 对外提供 UISystem 类（public fpsDisplay / pingDisplay）
+ * [POS]: systems 的游戏内 HUD——相机边界与地图边框背景、离开提示、远程玩家列表，并持有 FPS 与 Ping 显示。
+ *        它在每次 setupStateListeners 时重建，故在 Game 场景里是可选字段（其余系统是构造期就创建的常驻字段）
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import { MAP_SIZE } from '@repo/core-game';
 import { CustomText } from '../objects/CustomText';

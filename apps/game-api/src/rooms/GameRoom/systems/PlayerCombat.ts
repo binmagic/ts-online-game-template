@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 @repo/core-game 的 checkAABBCollision 与攻击时序/尺寸常量（ATTACK_COOLDOWN、伤害帧延迟与帧长、
+ *          ATTACK_SIZE/OFFSET、ENEMY_SIZE），依赖注入的 GameRoom 与其模块级 RESULTS
+ * [OUTPUT]: 对外提供 PlayerCombat 类（handleInput）
+ * [POS]: GameRoom/systems 的攻击时序与命中判定，**纯服务端**——客户端不跑这套逻辑，只渲染下发的伤害帧坐标作调试框。
+ *        由房间 fixedTick 在 PlayerMovement 之后调用；命中后累加 state 与 RESULTS 的计数
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import {
   ATTACK_SIZE,
   ATTACK_OFFSET_X,

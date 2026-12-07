@@ -1,3 +1,11 @@
+/**
+ * [INPUT]: 依赖 phaser 的 GameObjects/Time/Scale，依赖 @repo/core-game 的 WS_EVENT，依赖 ./CustomText，
+ *          依赖注入的 Game 场景（经 roomSystem 收发 ping/pong）
+ * [OUTPUT]: 对外提供 PingDisplay 类
+ * [POS]: objects 中**唯一接触网络的类**——定时发 ping 并据 pong 回包算 RTT。因此它需要 Game 场景类型而非
+ *        泛化的 Phaser.Scene（兄弟 object 只要 Phaser.Scene）；被 UISystem 持有
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import * as Phaser from 'phaser';
 import { WS_EVENT } from '@repo/core-game';
 import type { Game } from '../scenes/Game';
