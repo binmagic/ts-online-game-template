@@ -11,6 +11,7 @@ packages/client-auth/ - Supabase JWT 认证表单、SessionProvider、auth 路�
 packages/ui/ - Tailwind 主题 + Radix/shadcn 组件。直接导出 src/，改完即生效
 packages/eslint-config/ - 共享 eslint 配置（base + web）。无 src、无脚本
 packages/typescript-config/ - 共享 tsconfig 预设。无 src、无脚本；desktop 不用它，改用 @electron-toolkit/tsconfig
+docs/ - 策划文档（需求真源）。`docs/references/` 是各策划文档引用的参考素材，非需求；整个目录不参与构建
 </directory>
 
 <config>
@@ -25,17 +26,17 @@ README.md - 641 行，主体是部署教程（签名证书/DigitalOcean/PM2/Cadd
 
 命令**一律从仓库根运行**，由 turbo 编排跨包顺序。
 
-| 用途 | 命令 |
-| --- | --- |
-| 首次启动 | `pnpm i && pnpm db:start && pnpm db:sync && pnpm dev` |
-| 全量 CI 检查 | `pnpm test`（链条：类型生成 → check-types → lint → test） |
-| 仅类型检查 | `pnpm check-types` |
-| 单包测试 | `pnpm turbo run test --filter=game-api` |
-| 单个测试文件 | `cd packages/core-game && pnpm vitest run test/calculate-movement.test.ts` |
-| 启测试库 | `pnpm db:test:start && pnpm db:test:sync` |
-| 改完 schema.prisma | `pnpm db:sync` |
-| 改完 schema.graphql | `pnpm generate:gql-types` |
-| Electron 构建发癫 | `pnpm install:clean` |
+| 用途                | 命令                                                                       |
+| ------------------- | -------------------------------------------------------------------------- |
+| 首次启动            | `pnpm i && pnpm db:start && pnpm db:sync && pnpm dev`                      |
+| 全量 CI 检查        | `pnpm test`（链条：类型生成 → check-types → lint → test）                  |
+| 仅类型检查          | `pnpm check-types`                                                         |
+| 单包测试            | `pnpm turbo run test --filter=game-api`                                    |
+| 单个测试文件        | `cd packages/core-game && pnpm vitest run test/calculate-movement.test.ts` |
+| 启测试库            | `pnpm db:test:start && pnpm db:test:sync`                                  |
+| 改完 schema.prisma  | `pnpm db:sync`                                                             |
+| 改完 schema.graphql | `pnpm generate:gql-types`                                                  |
+| Electron 构建发癫   | `pnpm install:clean`                                                       |
 
 开发期地址：web `:4200`、desktop renderer `:4202`、API `:4204`（Colyseus playground `/`、monitor `/monitor`、GraphQL `/graphql`）、dev 库 `postgresql://guest:guest@localhost:5432/game_db`。
 
