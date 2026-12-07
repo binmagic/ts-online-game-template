@@ -5,6 +5,16 @@
   .fullscreen-center {
     @apply h-screen flex flex-col items-center justify-center;
   }
+  /* 城主争锋试玩页：让 Phaser 的 RESIZE 缩放拿到确定尺寸的父容器 */
+  .siege-preview {
+    position: fixed;
+    inset: 0;
+    background: #05060a;
+  }
+  .siege-preview #game-container {
+    width: 100%;
+    height: 100%;
+  }
   /** total animation time is 4s (fade-out plays after 3s and lasts 1s) */
   .splash-fade {
     animation:

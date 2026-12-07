@@ -1,4 +1,6 @@
-# ts-online-game-template - 实时在线多人游戏模板
+# ts-online-game-template - 实时在线多人游戏模板（当前主玩法：城主争锋）
+
+> 当前主玩法是「城主争锋」：2D 竖屏占城 like，单机 AI 领主，规则内核在 `packages/core-game/src/siege/`，主场景在 `apps/desktop/src/renderer/src/game/scenes/Siege.ts`。旧版多人擂台仍保留在 `scenes/Game.ts`。
 
 TypeScript 6.0.2 + pnpm 11.16.0 + Turborepo 2 + React 19 + Phaser 4.0.0 + Colyseus 0.17 + Electron 43 + Vite 8 + Prisma 7 + Apollo 5 + Tailwind 4 + Vitest 4
 
@@ -33,12 +35,13 @@ README.md - 641 行，主体是部署教程（签名证书/DigitalOcean/PM2/Cadd
 | 仅类型检查          | `pnpm check-types`                                                         |
 | 单包测试            | `pnpm turbo run test --filter=game-api`                                    |
 | 单个测试文件        | `cd packages/core-game && pnpm vitest run test/calculate-movement.test.ts` |
+| 单机试玩            | `pnpm --filter demo-game dev:siege`，开 `http://localhost:4202/siege.html` |
 | 启测试库            | `pnpm db:test:start && pnpm db:test:sync`                                  |
 | 改完 schema.prisma  | `pnpm db:sync`                                                             |
 | 改完 schema.graphql | `pnpm generate:gql-types`                                                  |
 | Electron 构建发癫   | `pnpm install:clean`                                                       |
 
-开发期地址：web `:4200`、desktop renderer `:4202`、API `:4204`（Colyseus playground `/`、monitor `/monitor`、GraphQL `/graphql`）、dev 库 `postgresql://guest:guest@localhost:5432/game_db`。
+开发期地址：web `:4200`、desktop renderer `:4202`、API `:4204`（Colyseus playground `/`、monitor `/monitor`、GraphQL `/graphql`）、dev 库 `postgresql://guest:guest@localhost:5432/game_db`。城主争锋单机试玩在 `:4202/siege.html`（无需账号与后端）。
 
 ## Gotchas
 
@@ -51,6 +54,7 @@ README.md - 641 行，主体是部署教程（签名证书/DigitalOcean/PM2/Cadd
 - **没有 `@/` 路径别名**，所有 tsconfig 都没配 `paths`。包内用相对路径，跨包用 `@repo/*` 包名。
 - 新增 `apps/game-api/.env` 变量**必须**同步到 `turbo.json` 的 `tasks.build.env`，否则缓存不失效。`VITE_` 前缀变量 turbo 自动推断，不用加。
 - `pnpm test:load:prod` 打的是**生产服务器** `api.ts-game.online`，别随手跑。
+- `demo-game` 的生产构建**必须有** `apps/desktop/.env` 的 `VITE_API_URL` / `VITE_WEBSOCKET_URL` 等值。缺 env 时 Vite 把它们替换成 `undefined`，入口里的「未设置即抛错」被 Rollup 当成无条件 throw，后续应用代码整段 tree-shake 掉——构建仍显示成功，但产物只剩依赖，页面不会挂载。
 - Turbo TUI 是交互式的：按 `i` 进入交互，`ctrl+z` 退出。
 
 ## Conventions

@@ -10,7 +10,8 @@
 
 - `main.tsx`: 挂载点与 provider 栈。顺序是 `ApolloProvider → AutoUpdateProvider → VideoSettingsProvider → AudioSettingsProvider → SplashProvider → SessionProvider(healthCheckEnabled, isDesktop) → RouterProvider`，`Toaster` 挂在栈外。插新 provider 前确认它读的 context 在它外层。
 - `game/`: Phaser 游戏层。见其 L2。
-- `pages/`: `Game.tsx` 是 React↔Phaser 的交汇点（订阅全部 EventBus 事件、持 `PhaserGameRef`、按模态开关切 `game.input.enabled`、同步音量）；`NotFound.tsx` 在 desktop 上立即跳登录（web 版是 3 秒后回首页，有意分叉）。
+- `pages/`: `Game.tsx` 是 React↔Phaser 的交汇点（订阅全部 EventBus 事件、持 `PhaserGameRef`、按模态开关切 `game.input.enabled`、同步音量）；`SiegePage.tsx` 是 `/siege` 的无鉴权试玩页，只挂 Phaser 容器并对设置事件给出轻提示；`NotFound.tsx` 在 desktop 上立即跳登录（web 版是 3 秒后回首页，有意分叉）。
+- `siege-main.tsx`: 独立试玩入口的挂载点，由 `../siege.html` 加载。刻意不引入 Apollo/Supabase/Router，让美术与策划在没有后端与账号的机器上直接打开棋盘。
 - `modals/`: 游戏内模态——`SettingsModal/`（含分辨率选择与版本信息）、`ProfileModal`、`CoinModal`、`NewPasswordModal`。开关状态由 URL search param 驱动（`useSearchParamFlag`）。
 - `providers/`: 四个 Electron 专属 context。`AutoUpdateProvider` 收主进程推来的下载进度，`VideoSettingsProvider`/`AudioSettingsProvider` 管设置并落盘，`SplashProvider` 管启动遮罩。它们都经 `window.api` 与主进程通信。
 - `router/`: `index.tsx` 路由表（auth 路由来自 `@repo/client-auth/router`，游戏页包在 `PrivateRoute` 里）、`Layout.tsx`（带设置齿轮与 logo）、`constants.ts` 的 `APP_ROUTES`、`useDeepLinks.ts`（订阅 `window.api.onDeepLink` 并转成路由跳转）。

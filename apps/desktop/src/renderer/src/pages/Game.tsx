@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 react/Apollo/认证/provider 与 ../game 的 PhaserGame、EventBus、StartGame
+ * [OUTPUT]: 对外提供 Game 页面组件
+ * [POS]: 认证后的游戏页，是 React ↔ Phaser 的交汇点；它只挂完整客户端入口 StartGame，
+ *        不负责城主争锋的无鉴权试玩（那是 pages/SiegePage + main-siege.ts）
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import type * as Phaser from 'phaser';
 import { useEffect, useRef, useCallback, useState } from 'react';
 import { gql } from '@apollo/client';
@@ -6,6 +13,7 @@ import { useSession } from '@repo/client-auth/provider';
 import { useSearchParamFlag } from '@repo/ui/hooks';
 import { toast } from '@repo/ui';
 import { PhaserGame, type PhaserGameRef } from '../game/PhaserGame';
+import { StartGame } from '../game/main';
 import type { MainMenu } from '../game/scenes/MainMenu';
 import type { Game as GameScene } from '../game/scenes/Game';
 import { EventBus, EVENT_BUS } from '../game/EventBus';
@@ -130,7 +138,7 @@ export const Game = () => {
 
   return (
     <>
-      <PhaserGame ref={phaserRef} currentActiveScene={onCurrentSceneChange} />
+      <PhaserGame ref={phaserRef} currentActiveScene={onCurrentSceneChange} startGame={StartGame} />
 
       <SettingsModal isOpen={isSettingsModalOpen} onOpenChange={setIsSettingsModalOpen} />
       <ProfileModal isOpen={isProfileModalOpen} onOpenChange={setIsProfileModalOpen} />

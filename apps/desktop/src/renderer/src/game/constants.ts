@@ -13,12 +13,15 @@ export const SCENE = {
   MAIN_MENU: 'main_menu',
   GAME: 'game',
   GAME_OVER: 'game_over',
+  SIEGE: 'siege',
 } as const;
 
 export const ASSET = {
   BACKGROUND: 'background',
   ENEMY: 'enemy',
   PLAYER: 'player',
+  SIEGE_VICTORY: 'siege-victory',
+  SIEGE_CASTLE: 'siege-castle',
 } as const;
 
 export const SOUND = {

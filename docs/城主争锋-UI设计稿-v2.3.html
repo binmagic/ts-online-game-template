@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城主争锋 · UI 界面设计 v2（照《占城大师》实机重做）</title>
+<style>
+  :root{
+    --ink:#1B1A2E; --sub:#646A73; --line:#DCDFE6; --bg:#EDEFF4;
+    --gold:#FFC63F; --gold2:#F0A62A; --gold-d:#8A5600;
+    --blue:#3D55C4; --blue2:#2A3C96; --green:#6CBF4A; --red:#D6453D;
+    --purple:#2B2456;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;padding:40px 26px 64px;}
+  .page{max-width:1180px;margin:0 auto;}
+
+  header .tag{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:4px;
+    background:#2B2456;color:#FFC63F;font-size:12px;letter-spacing:.6px;font-weight:600;}
+  header h1{font-size:30px;letter-spacing:-.4px;}
+  header .lead{margin-top:10px;color:var(--sub);font-size:14px;line-height:1.75;max-width:860px;}
+
+  .spec{display:flex;flex-wrap:wrap;gap:26px;margin:22px 0 34px;padding:16px 20px;
+    background:#fff;border:1px solid var(--line);border-radius:10px;}
+  .spec h4{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.6px;margin-bottom:8px;}
+  .sw{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--sub);flex-wrap:wrap;}
+  .sw i{width:18px;height:18px;border-radius:4px;display:block;border:1px solid rgba(0,0,0,.08);}
+  .type{font-size:11px;color:var(--sub);line-height:1.9;}
+  .type b{color:var(--ink);font-weight:700;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(372px,1fr));gap:30px 26px;}
+  .shot figure{margin:0;}
+  .shot .phone-wrap{display:flex;justify-content:center;}
+  figcaption{margin-top:16px;}
+  figcaption h3{font-size:15px;display:flex;align-items:baseline;gap:8px;}
+  figcaption h3 em{font-style:normal;color:#B08000;font-weight:800;font-size:13px;}
+  figcaption .from{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6;}
+  figcaption ul{margin:8px 0 0;padding-left:15px;font-size:12px;color:#3D434C;line-height:1.75;}
+  figcaption li b{color:var(--ink);}
+
+  /* ================= 手机 ================= */
+  .phone{position:relative;width:360px;height:640px;border-radius:24px;overflow:hidden;
+    background:#241E4A;color:#fff;font-size:10px;border:6px solid #12101F;
+    box-shadow:0 18px 34px rgba(20,18,40,.22);flex:0 0 auto;}
+
+  .resrow{position:absolute;top:7px;right:8px;display:flex;gap:5px;z-index:9;}
+  .res{height:19px;display:flex;align-items:center;gap:4px;padding:0 7px 0 4px;border-radius:10px;
+    background:rgba(10,8,26,.62);border:1px solid rgba(255,255,255,.14);font-size:9px;font-weight:700;}
+  .res i{width:11px;height:11px;border-radius:3px;display:block;}
+  .i-wood{background:linear-gradient(180deg,#7FB6E8,#2E6FA8);}
+  .i-gem{background:linear-gradient(180deg,#C79BE6,#7A3FA8);}
+  .i-gold{background:linear-gradient(180deg,#FFD75E,#D08C10);}
+
+  .camp{position:absolute;left:8px;top:7px;display:flex;align-items:center;gap:4px;z-index:9;}
+  .camp b{width:22px;height:22px;border-radius:6px;background:linear-gradient(180deg,#5B6BE0,#2E3A96);
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
+    border:1px solid #9AA8F0;}
+  .camp span{font-size:8px;color:#C9D0F0;}
+
+  .pc{position:absolute;top:30px;left:0;height:54px;width:258px;z-index:8;
+    background:linear-gradient(90deg,#3A5AD8,#1E3488 70%,#16265F);
+    clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);
+    border-top:1px solid rgba(255,255,255,.35);}
+  .pc .av{position:absolute;left:16px;top:5px;width:44px;height:44px;border-radius:50%;
+    background:radial-gradient(circle at 45% 38%,#DDE7F5,#8FA0BF 65%,#4A5878);
+    border:2px solid #E8EEF8;}
+  .pc .av::after{content:"";position:absolute;left:12px;top:13px;width:20px;height:17px;border-radius:50% 50% 45% 45%;
+    background:#3A4560;}
+  .pc .nm{position:absolute;left:66px;top:6px;font-size:11px;font-weight:800;letter-spacing:.3px;}
+  .pc .pw{position:absolute;left:66px;top:22px;font-size:8px;color:#C8D3F2;}
+  .pc .pw b{color:#FFC63F;font-size:11px;margin-left:3px;}
+  .pc .ti{position:absolute;left:66px;top:36px;display:flex;align-items:center;gap:3px;font-size:8px;color:#C8D3F2;}
+  .pc .ti i{width:9px;height:9px;border-radius:2px;background:#FFC63F;display:block;}
+  .pc .ti b{color:#fff;font-size:9px;}
+
+  /* ================= 01 主界面 ================= */
+  .home{background:radial-gradient(120% 78% at 50% 26%,#4B3F92 0%,#2E2759 46%,#15112C 100%);}
+  .home::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(60% 34% at 50% 74%,rgba(120,90,220,.22),transparent 70%);}
+
+  .isle{position:absolute;left:50%;top:272px;transform:translate(-50%,-50%);width:234px;height:186px;z-index:3;}
+  .rock{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:216px;height:64px;
+    border-radius:50%;background:linear-gradient(180deg,#5E5478,#332C4C);box-shadow:0 10px 18px rgba(0,0,0,.4);}
+  .grass{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:190px;height:66px;
+    border-radius:50%;background:linear-gradient(180deg,#7FBF58,#3E7A3A);border:2px solid #6FAE4C;}
+  .tree{position:absolute;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;
+    border-bottom:22px solid #2E6B3A;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25));}
+  .fall{position:absolute;right:34px;bottom:36px;width:26px;height:44px;border-radius:8px;
+    background:linear-gradient(180deg,#8CD8F0,#3FA8DC);opacity:.9;}
+  .pond{position:absolute;left:40px;bottom:30px;width:46px;height:22px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,#7FD2F0,#2E86BC);}
+  .tent{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:0;height:0;
+    border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:38px solid #C97B3F;}
+
+  .prog{position:absolute;left:50%;top:376px;transform:translateX(-50%);display:flex;align-items:center;
+    gap:6px;font-size:9px;color:#D8D2F5;z-index:4;}
+  .prog b{color:#FFC63F;font-size:12px;}
+  .progbar{width:90px;height:7px;border-radius:4px;background:rgba(8,6,20,.7);overflow:hidden;}
+  .progbar i{display:block;height:100%;width:24%;background:linear-gradient(90deg,#FFD75E,#E8A21E);}
+
+  .minibtn{position:absolute;top:398px;width:30px;height:26px;border-radius:6px;
+    background:linear-gradient(180deg,#5A6BE0,#2E3A96);border:1px solid #8B99F0;z-index:4;}
+  .minibtn.l{left:112px;} .minibtn.r{left:150px;}
+
+  .btn-battle{position:absolute;left:50%;top:436px;transform:translateX(-50%);
+    width:176px;height:48px;border-radius:24px;border:2px solid #FFE9A8;
+    background:linear-gradient(180deg,#FFD75E,#F0A62A);color:#5A3200;
+    font-size:17px;font-weight:900;letter-spacing:3px;z-index:5;
+    box-shadow:0 4px 0 #A66A0C,0 12px 22px rgba(0,0,0,.42);}
+
+  .arena{position:absolute;right:6px;top:398px;width:112px;z-index:5;}
+  .arena .rb{height:20px;border-radius:4px;background:linear-gradient(180deg,#FFD75E,#E0A020);
+    color:#5A3200;font-size:8px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);}
+  .arena .pb{margin-top:5px;height:30px;border-radius:6px;
+    background:linear-gradient(180deg,#7B4BD0,#4A2A96);border:1px solid #A98BEE;
+    display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#F0E4FF;}
+
+  .gifts{position:absolute;left:6px;top:392px;width:100px;z-index:5;display:flex;flex-direction:column;gap:7px;}
+  .gift{position:relative;display:flex;align-items:center;gap:6px;}
+  .gift .g{width:32px;height:32px;border-radius:7px;
+    background:linear-gradient(160deg,#FFD75E,#C97B3F);border:1px solid #FFE9A8;
+    box-shadow:0 3px 0 rgba(0,0,0,.3);}
+  .gift .g.b{background:linear-gradient(160deg,#8FD3F0,#2E86BC);}
+  .gift .g.c{background:linear-gradient(160deg,#C79BE6,#6B3FA8);}
+  .gift .t{font-size:7px;line-height:1.3;color:#D8D2F5;}
+  .gift .t b{display:block;color:#fff;font-size:7.5px;}
+  .gift .bd{position:absolute;left:22px;top:-4px;min-width:14px;height:14px;border-radius:7px;
+    background:#E23B33;border:1px solid #fff;font-size:8px;font-weight:800;text-align:center;line-height:12px;}
+
+  .rightcol{position:absolute;right:6px;top:432px;width:64px;z-index:5;display:flex;flex-direction:column;gap:9px;}
+  .rc{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:7px;color:#D8D2F5;text-align:center;}
+  .rc i{width:26px;height:26px;border-radius:7px;background:linear-gradient(160deg,#6B7BE8,#2E3A96);
+    border:1px solid #98A6F2;display:block;}
+
+  .slots{position:absolute;left:8px;right:8px;bottom:64px;display:flex;gap:6px;z-index:4;}
+  .slot{flex:1;height:82px;border-radius:9px;position:relative;
+    background:linear-gradient(180deg,#5E6FE0,#34429E);border:1px solid rgba(255,255,255,.28);}
+  .slot.on{background:linear-gradient(180deg,#7B8BF0,#3E4EB4);}
+  .slot .cap{position:absolute;left:4px;top:3px;font-size:7px;padding:1px 4px;border-radius:4px;
+    background:#E23B33;color:#fff;font-weight:800;}
+  .slot .nm{position:absolute;left:0;right:0;top:32px;text-align:center;font-size:9px;font-weight:800;}
+  .slot .sub{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:7px;color:#D6DCF6;}
+
+  .nav{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;z-index:9;
+    background:linear-gradient(180deg,#403879,#221C46);border-top:2px solid #6A5FC0;}
+  .nav span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-size:7.5px;color:#B9B4DC;}
+  .nav span.on{color:#FFD75E;}
+  .nav svg{width:20px;height:20px;display:block;}
+  .nav .big svg{width:30px;height:30px;}
+
+  /* ================= 02 卡组 ================= */
+  .deck{background:radial-gradient(120% 70% at 50% 20%,#3F357E 0%,#2A2455 50%,#171330 100%);}
+  .deckhead{position:absolute;top:32px;left:8px;right:8px;height:26px;display:flex;align-items:center;gap:6px;z-index:6;}
+  .deckhead .tt{font-size:11px;font-weight:900;color:#FFD75E;letter-spacing:1px;}
+  .dtabs{display:flex;gap:4px;margin-left:2px;}
+  .dtabs b{width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:center;font-size:9px;color:#C9C4E6;}
+  .dtabs b.on{background:linear-gradient(180deg,#FFD75E,#E0A020);color:#5A3200;font-weight:900;}
+  .deckhead .rec{margin-left:auto;height:19px;padding:0 8px;border-radius:4px;
+    background:linear-gradient(180deg,#5E8FE8,#2C55A8);border:1px solid #96B8F2;
+    display:flex;align-items:center;font-size:8px;font-weight:700;}
+
+  .cards8{position:absolute;top:64px;left:8px;right:8px;display:grid;
+    grid-template-columns:repeat(4,1fr);gap:6px;z-index:5;}
+  .cd{position:relative;height:106px;border-radius:6px;overflow:hidden;
+    background:linear-gradient(180deg,#3A3A62,#20203C);border:2px solid #6CBF4A;}
+  .cd .art{position:absolute;top:0;left:0;right:0;height:74px;
+    background:radial-gradient(circle at 50% 78%,rgba(255,255,255,.2),transparent 62%);}
+  .cd .sil{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);width:18px;height:26px;
+    background:rgba(255,255,255,.85);border-radius:8px 8px 3px 3px;}
+  .cd .sil::before{content:"";position:absolute;left:50%;top:-8px;transform:translateX(-50%);
+    width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.85);}
+  .cd .up{position:absolute;left:0;right:0;top:42px;height:13px;
+    font-size:7px;font-weight:800;color:#14200C;display:flex;align-items:center;justify-content:center;}
+  .cd .nm{position:absolute;left:0;right:0;bottom:12px;height:14px;background:rgba(8,6,20,.88);
+    font-size:7.5px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .cd .bar{position:absolute;left:0;right:0;bottom:0;height:12px;background:#12102A;
+    font-size:6.5px;color:#A6AEE0;display:flex;align-items:center;justify-content:center;}
+  .cd .bar i{position:absolute;left:0;top:0;bottom:0;width:0;opacity:.55;}
+  .cd.c{--rc:#6CBF4A;} .cd.r{--rc:#4A9BE0;} .cd.e{--rc:#A45FD8;} .cd.l{--rc:#F0B429;}
+  .cd{border-color:var(--rc);}
+  .cd .up{background:var(--rc);}
+  .cd .bar i{background:var(--rc);}
+
+  .power{position:absolute;top:300px;left:8px;right:8px;height:22px;display:flex;align-items:center;gap:6px;
+    font-size:9px;color:#D6D2F0;z-index:5;}
+  .power b{font-size:13px;color:#FFD75E;font-weight:900;}
+  .ico5{display:flex;gap:6px;margin-left:2px;}
+  .ico5 span{display:flex;align-items:center;gap:2px;font-size:8px;color:#C9C4E6;}
+  .ico5 i{width:11px;height:11px;border-radius:3px;background:#8B93C8;display:block;}
+
+  .syn{position:absolute;top:326px;left:8px;right:8px;height:24px;display:flex;align-items:center;
+    justify-content:space-between;z-index:5;}
+  .syn .row{display:flex;gap:5px;}
+  .syn .row i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.12);
+    display:block;border:1px solid rgba(255,255,255,.25);}
+  .syn .row i.on{background:linear-gradient(180deg,#FFD75E,#D08C10);border-color:#FFE9A8;}
+  .syn .cnt{font-size:7.5px;color:#AFA9D4;}
+
+  .d2card.mini{height:58px;background:linear-gradient(180deg,#3E4270,#2A2D5E);border-color:#4E5290;}
+  .d2card.mini .fr{height:16px;background:#50549A;color:#C2C5EE;font-size:7px;}
+  .d2card.mini::before{content:"";position:absolute;left:50%;top:26px;transform:translateX(-50%);
+    width:11px;height:9px;border-radius:1.5px;border:1.5px solid #6E72B8;}
+  .d2card.mini::after{content:"";position:absolute;left:50%;top:17px;transform:translateX(-50%);
+    width:7px;height:8px;border:1.5px solid #6E72B8;border-bottom:0;border-radius:4px 4px 0 0;}
+  .allh{position:absolute;top:358px;left:10px;font-size:9px;color:#C9C4E6;letter-spacing:1px;z-index:5;}
+  .allcards{position:absolute;top:374px;left:8px;right:8px;display:grid;
+    grid-template-columns:repeat(4,1fr);gap:6px;z-index:4;}
+  .cd.mini{height:74px;}
+  .cd.mini .sil{height:16px;width:13px;bottom:26px;}
+  .cd.mini .sil::before{width:9px;height:9px;top:-7px;}
+  .cd.mini .nm{bottom:10px;height:12px;font-size:7px;color:#B9B4DC;}
+
+  .subtabs{position:absolute;bottom:66px;left:8px;right:8px;height:30px;display:flex;gap:8px;z-index:5;}
+  .subtabs b{flex:1;border-radius:6px;background:linear-gradient(180deg,#4E62D8,#2A388F);
+    border:1px solid #8B9AF0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;}
+
+  /* ================= 03 卡牌详情 ================= */
+  .detail{background:radial-gradient(120% 60% at 50% 22%,#4A3E8E,#1D1840 60%,#0E0B1E 100%);}
+  .sun{position:absolute;left:50%;top:56px;transform:translateX(-50%);width:300px;height:300px;
+    background:radial-gradient(circle,rgba(255,215,94,.35),rgba(255,215,94,0) 62%);}
+  .tags{position:absolute;top:182px;left:24px;display:flex;gap:6px;z-index:6;}
+  .tags b{height:20px;padding:0 7px;border-radius:5px;background:linear-gradient(180deg,#5E8FE8,#2C55A8);
+    border:1px solid #9FBCF2;display:flex;align-items:center;font-size:8px;font-weight:700;}
+
+  .panel{position:absolute;left:10px;right:10px;top:208px;bottom:14px;border-radius:14px;
+    background:linear-gradient(180deg,#4A5FD0,#2E3A9E 55%,#24307F);
+    border:2px solid #7F8FF0;box-shadow:0 10px 26px rgba(0,0,0,.45);z-index:5;
+    display:flex;flex-direction:column;padding:10px 12px;}
+  .panel .top{display:flex;align-items:center;justify-content:center;position:relative;height:26px;}
+  .panel .top h4{font-size:16px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 0 rgba(0,0,0,.35);}
+  .panel .x{position:absolute;right:-2px;top:-2px;width:26px;height:26px;border-radius:6px;
+    background:linear-gradient(180deg,#E8554C,#B32B24);border:2px solid #F6B3AE;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;}
+  .pwbar{height:22px;border-radius:5px;background:rgba(10,8,32,.4);display:flex;align-items:center;
+    justify-content:center;font-size:10px;color:#B9C2F0;margin:6px 0 8px;}
+  .pwbar b{color:#FFD75E;font-size:13px;margin-left:4px;font-weight:900;}
+  .lvrow{display:flex;align-items:center;justify-content:space-between;font-size:10px;margin-bottom:6px;}
+  .lvrow .r{color:#FFD75E;font-weight:800;}
+  .pl{height:8px;border-radius:4px;background:#141133;overflow:hidden;margin-bottom:10px;}
+  .pl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFD75E,#E0A020);}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .st{background:rgba(10,8,40,.32);border:1px solid rgba(255,255,255,.14);border-radius:6px;
+    padding:6px;display:flex;align-items:flex-start;gap:5px;}
+  .st i{width:14px;height:14px;border-radius:4px;background:#8B93C8;display:block;flex:0 0 14px;margin-top:2px;}
+  .st .k{font-size:7.5px;color:#B9C2F0;line-height:1.5;}
+  .st .v{font-size:9px;color:#fff;font-weight:800;}
+  .st .d{font-size:7px;color:#7FD46A;font-weight:700;}
+
+  .skillbox{background:rgba(10,8,40,.32);border:1px solid rgba(255,255,255,.14);border-radius:8px;
+    padding:6px;margin-top:8px;}
+  .skillbox h6{font-size:8px;color:#B9C2F0;text-align:center;font-weight:700;letter-spacing:1px;margin-bottom:5px;}
+  .hexes{display:flex;justify-content:space-between;}
+  .hx{width:26px;height:26px;background:#6B74A8;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#1B1A2E;}
+  .hx.on{background:linear-gradient(180deg,#FFD75E,#E08A1E);color:#3A2200;}
+  .hx.off{background:#3B3F63;color:#6E749B;}
+
+  .upbtn{margin-top:auto;height:40px;border-radius:8px;border:2px solid #BFE6A8;
+    background:linear-gradient(180deg,#8FD86A,#4FA82E);color:#16330C;font-size:14px;font-weight:900;
+    letter-spacing:3px;box-shadow:0 4px 0 #2C7018;display:flex;align-items:center;justify-content:center;gap:6px;}
+  .upbtn s{width:14px;height:14px;border-radius:50%;background:#FFD75E;text-decoration:none;}
+
+  /* ================= 04 商店 ================= */
+  .shop{background:radial-gradient(120% 60% at 50% 0%,#4A3E92,#241E4C 55%,#151030 100%);}
+  .shoptop{position:absolute;top:0;left:0;right:0;height:44px;
+    background:linear-gradient(180deg,#5B4FB0,#3B327E);border-bottom:2px solid #7F72D8;}
+  .goods{position:absolute;top:52px;left:8px;right:8px;display:flex;flex-direction:column;gap:9px;z-index:4;}
+  .good{position:relative;border-radius:8px;height:150px;
+    background:linear-gradient(120deg,#3E4FB8,#22285E);border:2px solid #7F8FF0;overflow:hidden;}
+  .good .glow{position:absolute;left:0;top:0;width:118px;bottom:0;
+    background:radial-gradient(circle at 40% 50%,rgba(255,215,94,.35),transparent 65%);}
+  .good .fig{position:absolute;left:10px;bottom:26px;width:58px;height:86px;border-radius:6px;opacity:.9;}
+  .good .mini3{position:absolute;right:8px;top:26px;display:flex;gap:4px;}
+  .good .mc{width:34px;height:48px;border-radius:4px;background:linear-gradient(180deg,#3A3A62,#20203C);
+    border:1px solid #8B93C8;position:relative;overflow:hidden;}
+  .good .mc b{position:absolute;left:0;right:0;bottom:0;height:11px;background:#FFD75E;color:#5A3200;
+    font-size:6.5px;text-align:center;font-weight:800;line-height:11px;}
+  .good .titlebar{position:absolute;left:0;bottom:14px;height:30px;width:150px;
+    background:linear-gradient(180deg,#FFD75E,#E08A1E);color:#5A3200;font-size:13px;font-weight:900;
+    display:flex;align-items:center;padding-left:12px;
+    clip-path:polygon(0 0,100% 0,92% 100%,0 100%);}
+  .good .buy{position:absolute;right:8px;bottom:12px;width:96px;height:34px;border-radius:8px;
+    background:linear-gradient(180deg,#FFD75E,#E08A1E);border:2px solid #FFE9A8;
+    color:#5A3200;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 0 #8A5600;}
+  .good .time{position:absolute;left:8px;top:4px;font-size:7px;color:#FFE9A8;}
+  .good .avail{position:absolute;right:8px;top:34px;font-size:7px;color:#D6DCF6;}
+  .good .sticker{position:absolute;right:-10px;top:-4px;width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(180deg,#FF6FB0,#C4226E);border:2px solid #FFD1E4;
+    display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;text-align:center;
+    line-height:1.1;transform:rotate(12deg);}
+  .good .icons{position:absolute;left:74px;top:8px;display:flex;gap:4px;}
+  .good .icons i{width:20px;height:20px;border-radius:4px;background:rgba(10,8,32,.45);
+    border:1px solid rgba(255,255,255,.2);display:block;}
+  .shoptab{position:absolute;bottom:66px;left:0;right:0;display:flex;justify-content:center;gap:8px;}
+  .shoptab b{height:26px;padding:0 14px;border-radius:6px;background:linear-gradient(180deg,#4E62D8,#2A388F);
+    border:1px solid #8B9AF0;display:flex;align-items:center;font-size:9px;font-weight:700;}
+  .shoptab b.on{background:linear-gradient(180deg,#FFD75E,#E08A1E);color:#5A3200;border-color:#FFE9A8;}
+
+  /* ================= 05 排行榜 ================= */
+  .rank{background:linear-gradient(180deg,#2B2350,#171130);}
+  .rscene{position:absolute;top:0;left:0;right:0;height:272px;
+    background:linear-gradient(180deg,#4A3A6E,#251C42 70%,#1B1533);overflow:hidden;}
+  .rscene::before{content:"";position:absolute;left:50%;top:-60px;transform:translateX(-50%);
+    width:420px;height:320px;background:radial-gradient(circle,rgba(255,215,94,.22),transparent 60%);}
+  .banner{position:absolute;left:50%;top:56px;transform:translateX(-50%);width:150px;height:126px;
+    background:linear-gradient(180deg,#3E4EB4,#1E2A6E);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);}
+  .shield{position:absolute;left:50%;top:74px;transform:translateX(-50%);width:86px;height:96px;
+    background:linear-gradient(180deg,#FFD75E,#C98A16);
+    clip-path:polygon(50% 0,100% 18%,100% 62%,50% 100%,0 62%,0 18%);}
+  .shield::after{content:"";position:absolute;left:50%;top:32px;transform:translateX(-50%) rotate(45deg);
+    width:24px;height:24px;background:#7A4A00;border-radius:5px;}
+  .rname{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:12px;font-weight:900;
+    letter-spacing:2px;color:#FFD75E;}
+  .rlist{position:absolute;top:282px;left:10px;right:10px;display:flex;flex-direction:column;gap:6px;}
+  .rrow{position:relative;height:38px;border-radius:6px;display:flex;align-items:center;gap:7px;padding:0 8px;
+    background:linear-gradient(90deg,#5E6FE0,#3A47A8);border:1px solid rgba(255,255,255,.18);}
+  .rrow .no{width:20px;height:20px;border-radius:4px;background:rgba(10,8,32,.45);
+    display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#FFD75E;}
+  .rrow .av{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 45% 38%,#DDE7F5,#7C8DB4);}
+  .rrow .nm{font-size:10px;font-weight:700;flex:1;}
+  .rrow .tr{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#FFD75E;}
+  .rrow .tr i{width:14px;height:14px;border-radius:3px;background:linear-gradient(180deg,#FFD75E,#C98A16);display:block;}
+  .rrow.me{background:linear-gradient(90deg,#FFD75E,#E0A020);color:#3A2200;border-color:#FFE9A8;}
+  .rrow.me .no{background:#3A2200;color:#FFD75E;}
+  .rrow.me .tr{color:#3A2200;}
+
+  /* ================= 06 匹配 ================= */
+  .match{background:linear-gradient(180deg,#CFE4F2,#EAF3F8 60%,#F6FAFC);}
+  .match::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(40% 16% at 22% 30%,rgba(255,255,255,.95),transparent 70%),
+               radial-gradient(40% 16% at 76% 62%,rgba(255,255,255,.95),transparent 70%);}
+  .vswrap{position:absolute;left:0;right:0;top:200px;z-index:4;display:flex;flex-direction:column;gap:40px;}
+  .vb{position:relative;height:78px;margin:0 -6px;padding:0 16px;display:flex;align-items:center;gap:8px;
+    clip-path:polygon(0 8%,94% 8%,100% 50%,94% 92%,0 92%,4% 50%);}
+  .vb.e{background:linear-gradient(90deg,#2E7A3A,#57B052 60%,#2E7A3A);}
+  .vb.p{background:linear-gradient(90deg,#2C55A8,#5E8FE8 60%,#2C55A8);}
+  .vb .av{width:52px;height:52px;border-radius:10px;border:2px solid #FFE9A8;
+    background:radial-gradient(circle at 45% 38%,#E8F0FA,#8FA0BF);flex:0 0 52px;}
+  .vb .info{flex:1;min-width:0;}
+  .vb .r1{display:flex;align-items:center;gap:6px;font-size:9px;color:#EAF6E8;}
+  .vb .r1 b{font-size:9px;color:#fff;}
+  .vb .r1 .tr{display:flex;align-items:center;gap:3px;}
+  .vb .r1 .tr i{width:11px;height:11px;border-radius:2px;background:#FFD75E;display:block;}
+  .vb .r2{display:flex;gap:7px;margin-top:5px;font-size:8px;color:#EAF6E8;}
+  .vb .r2 span{display:flex;align-items:center;gap:3px;}
+  .vb .r2 i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.6);display:block;}
+  .vb .name{position:absolute;left:16px;bottom:-15px;font-size:9px;font-weight:800;color:#2A3A4A;}
+  .vb .pw{position:absolute;right:16px;bottom:-15px;font-size:9px;font-weight:800;color:#8A5600;}
+  .vb .art{width:42px;height:42px;border-radius:8px;
+    border:2px solid #D8F5E4;flex:0 0 42px;}
+
+  /* ================= 07 对局 ================= */
+  .battle{background:#1A1F26;}
+  .hud{position:absolute;top:0;left:0;right:0;height:118px;z-index:8;}
+  .hud .tm{position:absolute;left:50%;top:0;transform:translateX(-50%);text-align:center;}
+  .hud .tm span{display:block;font-size:7px;color:#F0C86A;letter-spacing:1.2px;}
+  .hud .tm b{font-size:17px;font-weight:900;color:#FFC63F;letter-spacing:1px;
+    text-shadow:0 0 3px #000,0 2px 0 #6B3A00;}
+  .pplate{position:absolute;left:8px;top:30px;width:160px;height:32px;border-radius:9px;
+    background:linear-gradient(180deg,rgba(30,54,98,.94),rgba(12,24,50,.94));
+    border:1.5px solid #6FA8DC;display:flex;align-items:center;gap:6px;padding:0 7px;}
+  .pplate .av{width:23px;height:23px;border-radius:6px;border:1.5px solid #CFE2F6;flex:0 0 23px;
+    background:radial-gradient(circle at 45% 38%,#DDE7F5,#8FA0BF);}
+  .pplate .nm{font-size:8.5px;font-weight:800;color:#EAF2FF;letter-spacing:.2px;}
+  .eplate{position:absolute;right:8px;top:30px;height:32px;display:flex;align-items:center;gap:6px;}
+  .eplate .nm{font-size:8.5px;font-weight:800;color:#FFE4E1;text-shadow:0 1px 2px rgba(0,0,0,.7);}
+  .eplate .av{width:23px;height:23px;border-radius:6px;border:1.5px solid #F2C3BC;
+    background:radial-gradient(circle at 45% 38%,#F5DDDD,#BF8F8F);}
+  .hud .hp{position:absolute;top:66px;height:13px;border-radius:2px;overflow:hidden;
+    background:rgba(0,0,0,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);}
+  .hud .hp.l{left:8px;width:160px;}
+  .hud .hp.r{right:8px;width:160px;}
+  .hud .hp i{position:absolute;top:0;bottom:0;}
+  .hud .hp.l i{left:0;width:86%;background:linear-gradient(180deg,#7FD2F0,#2E7FD8);}
+  .hud .hp.r i{right:0;width:72%;background:linear-gradient(180deg,#F07A70,#B8302A);}
+  .hud .hp em{position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 1px,transparent 1px 15px);}
+  .hud .score{position:absolute;top:63px;display:flex;align-items:center;gap:2px;
+    font-size:10px;font-weight:900;color:#FFC63F;text-shadow:0 1px 2px #000;}
+  .hud .score.l{left:14px;} .hud .score.r{right:14px;}
+  .hud .score i{width:9px;height:9px;border-radius:2px;background:#FFC63F;display:block;}
+  .hud .meta{position:absolute;top:83px;font-size:7.5px;color:#FFF;
+    text-shadow:0 1px 2px rgba(0,0,0,.8);}
+  .hud .meta.l{left:11px;} .hud .meta.r{right:11px;}
+  .hud .meta span{display:flex;align-items:center;gap:3px;}
+  .hud .meta i{width:8px;height:8px;border-radius:1px;background:#E8EEF8;display:block;
+    box-shadow:0 0 0 1px #9AA6B8;}
+  .hud .book{position:absolute;left:11px;top:96px;width:17px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#7FB4E4,#2E5F96);border:1px solid #C6DDF4;
+    box-shadow:0 2px 3px rgba(0,0,0,.4);}
+  .mapwrap{position:absolute;top:118px;left:0;right:0;bottom:74px;overflow:hidden;}
+  .mapwrap svg{display:block;width:100%;height:100%;}
+  .bbar{position:absolute;left:0;right:0;bottom:0;height:74px;z-index:7;}
+  .cam{position:absolute;left:12px;bottom:32px;display:flex;flex-direction:column;align-items:center;gap:3px;}
+  .cam i{width:30px;height:26px;border-radius:6px;position:relative;display:block;
+    background:linear-gradient(180deg,#5E8FD0,#2E5F96);border:1.5px solid #BFD8F2;
+    box-shadow:0 2px 4px rgba(0,0,0,.45);}
+  .cam i::after{content:"";position:absolute;left:9px;top:7px;width:9px;height:9px;border-radius:50%;
+    border:2px solid #EAF2FF;}
+  .cam span{font-size:7px;color:#EAF2FF;background:rgba(10,16,24,.62);padding:1px 5px;border-radius:3px;}
+  .goldp{position:absolute;left:10px;bottom:6px;width:64px;height:24px;border-radius:12px;
+    background:linear-gradient(180deg,#3A4049,#20262E);border:1px solid #4A515B;
+    font-size:12px;line-height:22px;padding-left:8px;color:#FFD75E;font-weight:900;}
+  .goldp s{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;
+    margin-right:5px;text-decoration:none;
+    background:radial-gradient(circle at 40% 34%,#FFE9A8,#D89A12);box-shadow:inset 0 0 0 1px #B27C08;}
+  .emote{position:absolute;right:72px;bottom:30px;width:34px;height:26px;border-radius:13px;
+    background:#F2F4F7;border:2px solid #C9D2E0;display:flex;align-items:center;justify-content:center;
+    gap:2px;}
+  .emote b{width:3px;height:3px;border-radius:50%;background:#4A515B;display:block;}
+  .skill{position:absolute;right:8px;bottom:8px;width:56px;height:56px;border-radius:50%;
+    border:2px solid #6FA8DC;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 40% 34%,#2E4661,#0B1119);box-shadow:0 3px 6px rgba(0,0,0,.5);}
+  .skill svg{width:18px;height:18px;stroke:#8FA2B8;fill:none;stroke-width:2;}
+
+  /* ================= 08 结算 ================= */
+  .win{background:linear-gradient(180deg,#241711,#2E1C13 45%,#150D0A);}
+  .hall{position:absolute;inset:0;
+    background:
+      radial-gradient(62% 34% at 50% 6%,rgba(255,196,120,.34),transparent 64%),
+      repeating-linear-gradient(90deg,rgba(0,0,0,.26) 0 2px,transparent 2px 48px),
+      linear-gradient(180deg,#4E301C,#2C1911 52%,#180F0A);}
+  .hall::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;
+    background:radial-gradient(40% 22% at 12% 26%,rgba(255,180,90,.24),transparent 68%),
+               radial-gradient(40% 22% at 88% 26%,rgba(255,180,90,.24),transparent 68%);}
+  .arch{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:240px;height:282px;
+    border-radius:120px 120px 6px 6px;border:8px solid rgba(255,206,140,.14);}
+  .arch.b{width:300px;height:320px;top:6px;border-color:rgba(255,206,140,.08);}
+  .carpet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:154px;height:210px;
+    background:linear-gradient(180deg,#8E2226,#5A1317);
+    clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);}
+  .stairs{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);width:206px;height:66px;}
+  .stairs i{position:absolute;left:50%;transform:translateX(-50%);height:9px;border-radius:2px;
+    background:linear-gradient(180deg,#D2A468,#7A5230);box-shadow:0 2px 3px rgba(0,0,0,.4);}
+  .wing{position:absolute;top:56px;width:84px;height:62px;z-index:4;
+    background:linear-gradient(180deg,#FFF0BE,#E09712);
+    clip-path:polygon(0 46%,56% 0,100% 26%,74% 48%,100% 58%,58% 100%,0 76%);
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));}
+  .wing.l{left:32px;} .wing.r{right:32px;transform:scaleX(-1);}
+  .emblem{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:132px;height:132px;
+    border-radius:50%;z-index:5;
+    background:radial-gradient(circle at 50% 40%,#8FE0F5 0%,#3E9ED8 42%,#1F4E8A 78%,#122E56 100%);
+    border:4px solid #FFD75E;box-shadow:0 0 22px rgba(255,206,94,.55),inset 0 0 22px rgba(0,0,0,.28);}
+  .dragon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:86px;
+    background:linear-gradient(160deg,#BFEAF8,#2E86C4 62%,#123A66);
+    clip-path:polygon(50% 0,66% 18%,92% 8%,84% 38%,100% 56%,74% 62%,80% 92%,52% 76%,
+      24% 94%,28% 64%,2% 58%,18% 38%,8% 10%,34% 18%);}
+  .ribbon{position:absolute;left:50%;top:158px;transform:translateX(-50%);width:154px;height:56px;z-index:6;
+    background:linear-gradient(180deg,#8B6BE0,#4A2E9E);
+    clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);
+    border-top:2px solid #C9B6FF;border-bottom:2px solid #C9B6FF;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 6px 14px rgba(0,0,0,.45);}
+  .ribbon b{font-size:9px;letter-spacing:3px;color:#EDE4FF;}
+  .ribbon strong{font-size:19px;letter-spacing:4px;color:#FFF;text-shadow:0 2px 0 #2E1B6B;}
+  .sash{position:absolute;left:-10px;right:-10px;top:170px;height:22px;z-index:3;
+    background:linear-gradient(180deg,#F0788E,#B23B5E);}
+  .statcards{position:absolute;top:268px;left:0;right:0;display:flex;justify-content:center;gap:16px;z-index:6;}
+  .sc{position:relative;width:104px;height:98px;border-radius:8px;padding-top:18px;
+    background:linear-gradient(180deg,#4159C8,#222E7C);border:1.5px solid #7F8FF0;
+    box-shadow:0 4px 0 rgba(0,0,0,.38);display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .sc .hd{position:absolute;left:0;top:0;right:0;height:16px;border-radius:6px 6px 0 0;
+    background:linear-gradient(180deg,#FFD75E,#E0A020);color:#5A3200;
+    font-size:8.5px;font-weight:900;letter-spacing:1px;
+    display:flex;align-items:center;justify-content:center;}
+  .sc .ic{width:26px;height:26px;display:block;}
+  .sc .ic.rank{background:radial-gradient(circle at 40% 32%,#CDE8FF,#2E6FB8);
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);}
+  .sc .ic.cup{background:linear-gradient(180deg,#FFE07A,#C98A16);
+    clip-path:polygon(18% 6%,82% 6%,78% 52%,50% 72%,22% 52%);}
+  .sc b{font-size:15px;font-weight:900;color:#FFD75E;line-height:1;}
+  .sc .pb{position:relative;width:80px;height:9px;border-radius:4px;background:rgba(0,0,0,.5);overflow:hidden;}
+  .sc .pb i{display:block;height:100%;background:linear-gradient(90deg,#8FD86A,#3E9E2A);}
+  .sc .pb em{position:absolute;inset:0;font-style:normal;font-size:6px;line-height:9px;
+    text-align:center;color:#F2F6EA;font-weight:700;}
+  .divider{position:absolute;left:0;right:0;top:382px;display:flex;align-items:center;justify-content:center;
+    gap:10px;z-index:6;}
+  .divider i{width:96px;height:1px;background:linear-gradient(90deg,transparent,#F5E3B8,transparent);}
+  .divider span{font-size:10px;color:#FFE9B8;letter-spacing:4px;font-weight:800;}
+  .rewards{position:absolute;top:404px;left:0;right:0;display:flex;justify-content:center;gap:16px;z-index:6;}
+  .rw{position:relative;width:54px;height:54px;border-radius:8px;border:2px solid #FFD75E;
+    box-shadow:0 3px 0 rgba(0,0,0,.4);}
+  .rw.g{background:linear-gradient(160deg,#A8E07A,#3E8A3A);}
+  .rw.p{background:linear-gradient(160deg,#D882E0,#6E2596);}
+  .rw.o{background:linear-gradient(160deg,#E8B66A,#85531A);}
+  .rw b{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:9px;font-weight:900;
+    color:#FFF;text-shadow:0 1px 2px #000;}
+  .rw b s{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:0;
+    background:#FFD75E;text-decoration:none;margin-right:2px;}
+  .rw em{position:absolute;right:-6px;top:-7px;font-style:normal;font-size:7px;font-weight:900;
+    background:#E23B33;border:1px solid #FFF;border-radius:6px;padding:1px 3px;color:#FFF;}
+  .cont{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);width:148px;height:40px;
+    border:2px solid #EDCBFF;border-radius:20px;color:#FFF;font-size:14px;font-weight:900;
+    letter-spacing:3px;background:linear-gradient(180deg,#C77FF0,#8B3FC4);
+    box-shadow:0 5px 0 #5A1F86,0 10px 18px rgba(0,0,0,.45);}
+
+
+  /* ================= 08 补充 · 胜利礼包条 ================= */
+  .packbar{position:absolute;left:0;right:0;top:462px;height:80px;
+    background:linear-gradient(180deg,#7A5FD8,#4A2E9E 78%);
+    border-top:2px solid #9C86E8;border-bottom:2px solid #38217A;box-shadow:0 4px 12px rgba(0,0,0,.4);}
+  .packbar .pv{position:absolute;left:10px;top:12px;width:26px;height:46px;border-radius:4px;
+    background:linear-gradient(180deg,#8FD0F0,#2E6FA8);border:1px solid #CFE8FA;}
+  .packbar .pv::after{content:"";position:absolute;left:6px;top:8px;width:14px;height:22px;
+    background:repeating-linear-gradient(180deg,#E8F4FF 0 3px,transparent 3px 6px);opacity:.9;}
+  .packbar .pv i{position:absolute;left:-3px;bottom:-6px;font-style:normal;font-size:7px;font-weight:900;
+    background:#3E86D8;color:#fff;border:1px solid #BBD8F4;border-radius:5px;padding:0 3px;}
+  .packbar .px{position:absolute;left:44px;top:26px;width:34px;height:28px;border-radius:4px;
+    background:linear-gradient(160deg,#E8C079,#9A6A22);border:1px solid #FFE1A8;}
+  .packbar .px.a{left:80px;background:linear-gradient(160deg,#E8B66A,#8A5A1E);}
+  .packbar .ptxt{position:absolute;left:126px;top:18px;}
+  .packbar .ptxt b{display:block;font-size:11px;font-weight:900;color:#FFF;letter-spacing:1px;
+    text-shadow:0 1px 2px rgba(0,0,0,.4);}
+  .packbar .ptxt span{display:block;margin-top:4px;font-size:7px;color:#E4DBFF;}
+  .packbar .pbtn{position:absolute;right:10px;top:22px;width:66px;height:28px;border-radius:8px;
+    border:1.5px solid #FFF2C2;background:linear-gradient(180deg,#FFD75E,#E08A1E);
+    color:#5A3200;font-size:12px;font-weight:900;box-shadow:0 3px 0 #8A5600;}
+
+  /* ================= 09 竞技场升级 ================= */
+  .upg{background:radial-gradient(120% 70% at 50% 26%,#4B4390,#3A3480 46%,#2B2668 100%);}
+  .upg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(circle,rgba(255,255,255,.10) 1px,transparent 1px);
+    background-size:26px 26px;}
+  .rays{position:absolute;left:50%;top:126px;transform:translateX(-50%);width:260px;height:260px;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.16) 0deg 5deg,transparent 5deg 16deg);
+    -webkit-mask:radial-gradient(circle,#000 22%,transparent 68%);
+    mask:radial-gradient(circle,#000 22%,transparent 68%);}
+  .badge{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:104px;height:112px;z-index:4;
+    background:linear-gradient(180deg,#A8E4F5,#2E9BD6);
+    clip-path:polygon(50% 0,78% 10%,100% 34%,100% 66%,78% 90%,50% 100%,22% 90%,0 66%,0 34%,22% 10%);
+    border:0;display:flex;align-items:center;justify-content:center;
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));}
+  .badge::before{content:"";position:absolute;inset:5px;
+    background:linear-gradient(180deg,#D8F4FF,#3EB0E0);
+    clip-path:polygon(50% 0,78% 10%,100% 34%,100% 66%,78% 90%,50% 100%,22% 90%,0 66%,0 34%,22% 10%);}
+  .badge b{position:relative;font-size:34px;font-weight:900;color:#FFF;
+    text-shadow:0 2px 0 rgba(20,80,120,.55);}
+  .badge em{position:absolute;right:-4px;top:-6px;width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(180deg,#8FE06A,#3E9E2A);border:2px solid #EAFBE0;
+    display:flex;align-items:center;justify-content:center;font-style:normal;
+    font-size:11px;color:#FFF;font-weight:900;}
+  .upg .tt{position:absolute;left:0;right:0;top:274px;text-align:center;font-size:19px;font-weight:900;
+    color:#FFF;letter-spacing:4px;text-shadow:0 2px 0 rgba(0,0,0,.35);}
+  .lvline{position:absolute;left:0;right:0;top:312px;display:flex;align-items:center;justify-content:center;
+    gap:46px;z-index:4;}
+  .lvline span{font-size:15px;font-weight:900;color:#FFF;}
+  .lvline i{width:14px;height:14px;background:#8FE06A;
+    clip-path:polygon(50% 0,100% 55%,68% 55%,68% 100%,32% 100%,32% 55%,0 55%);display:block;}
+  .lvbar{position:absolute;left:50%;top:336px;transform:translateX(-50%);width:190px;height:2px;
+    background:linear-gradient(90deg,transparent,#B9B0E8,transparent);}
+  .upg .rw-title{position:absolute;left:0;right:0;top:352px;text-align:center;font-size:14px;font-weight:900;
+    color:#FFD75E;letter-spacing:2px;text-shadow:0 1px 2px rgba(0,0,0,.4);}
+  .cardstack{position:absolute;left:50%;top:388px;transform:translateX(-50%);width:66px;height:88px;}
+  .cardstack i{position:absolute;top:0;width:58px;height:84px;border-radius:6px;display:block;}
+  .cardstack i.l{left:-2px;transform:rotate(-9deg);background:linear-gradient(180deg,#C77FF0,#7A3FC4);}
+  .cardstack i.r{right:-2px;transform:rotate(9deg);background:linear-gradient(180deg,#C77FF0,#7A3FC4);}
+  .cardstack i.c{left:4px;background:linear-gradient(180deg,#FFE07A,#E0901E);
+    border:2px solid #FFF2C2;display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-weight:900;color:#B23B00;box-shadow:0 4px 10px rgba(0,0,0,.35);}
+  .upg .rwname{position:absolute;left:0;right:0;top:482px;text-align:center;font-size:10px;font-weight:800;
+    color:#FFD75E;letter-spacing:1px;}
+  .goldbtn{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);width:132px;height:40px;
+    border:2px solid #FFF2C2;border-radius:10px;background:linear-gradient(180deg,#FFD75E,#E08A1E);
+    color:#5A3200;font-size:15px;font-weight:900;letter-spacing:3px;box-shadow:0 4px 0 #8A5600;}
+
+  /* ================= 10 新卡揭晓 ================= */
+  .newc{background:radial-gradient(120% 70% at 50% 32%,#403986,#332C74 52%,#282260 100%);}
+  .newc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+    background-image:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1px);
+    background-size:26px 26px;}
+  .newc h5{position:absolute;left:0;right:0;top:46px;text-align:center;z-index:5;
+    font-size:34px;font-weight:900;letter-spacing:6px;color:#FFD75E;
+    -webkit-text-stroke:3px #FFFFFF;paint-order:stroke;
+    text-shadow:0 4px 0 rgba(90,50,0,.45);}
+  .glowring{position:absolute;left:50%;top:186px;transform:translateX(-50%);width:300px;height:300px;
+    background:radial-gradient(circle,rgba(140,240,120,.55),rgba(80,200,90,.22) 46%,transparent 70%);}
+  .gob{position:absolute;left:50%;top:300px;transform:translateX(-50%);width:130px;height:170px;z-index:4;}
+  .gob .head{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:62px;height:56px;
+    border-radius:44% 44% 46% 46%;background:linear-gradient(180deg,#9CD07A,#4E8A3E);
+    box-shadow:inset -6px -6px 0 rgba(0,0,0,.12);}
+  .gob .ear{position:absolute;top:34px;width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;}
+  .gob .ear.l{left:8px;border-right:26px solid #6FAE4C;transform:rotate(-12deg);}
+  .gob .ear.r{right:8px;border-left:26px solid #6FAE4C;transform:rotate(12deg);}
+  .gob .eye{position:absolute;top:48px;width:9px;height:7px;border-radius:50%;background:#FFD75E;}
+  .gob .eye.l{left:52px;} .gob .eye.r{right:52px;}
+  .gob .mouth{position:absolute;left:50%;top:66px;transform:translateX(-50%);width:22px;height:7px;
+    border-radius:0 0 8px 8px;background:#3A2418;}
+  .gob .body{position:absolute;left:50%;top:86px;transform:translateX(-50%);width:76px;height:64px;
+    border-radius:26px 26px 16px 16px;background:linear-gradient(180deg,#B8763F,#7A4A22);}
+  .gob .arm{position:absolute;top:96px;width:20px;height:14px;border-radius:7px;background:#5E9A46;}
+  .gob .arm.l{left:14px;transform:rotate(18deg);}
+  .gob .arm.r{right:14px;transform:rotate(-18deg);}
+  .gob .bomb{position:absolute;right:4px;top:104px;width:22px;height:22px;border-radius:50%;
+    background:radial-gradient(circle at 36% 32%,#5E6673,#1E242C);}
+  .gob .blade{position:absolute;left:2px;top:92px;width:26px;height:5px;border-radius:2px;
+    background:linear-gradient(90deg,#D8E0E8,#8A97A8);transform:rotate(-16deg);}
+  .ntags{position:absolute;left:14px;top:382px;display:flex;gap:6px;z-index:6;}
+  .ntag{height:24px;padding:0 8px 0 6px;display:flex;align-items:center;gap:4px;font-size:8px;font-weight:800;
+    color:#DCE8FA;background:linear-gradient(180deg,#4A5FD0,#2A388F);border:1px solid #8B9AF0;}
+  .ntag.hex{clip-path:polygon(50% 0,100% 26%,100% 74%,50% 100%,0 74%,0 26%);padding-left:14px;padding-right:14px;}
+  .ntag.cir{border-radius:13px;}
+  .ntag i{width:10px;height:10px;border-radius:50%;background:#C9D6F0;display:block;}
+
+  .cardpanel{position:absolute;left:14px;right:14px;top:408px;bottom:92px;border-radius:12px;z-index:5;
+    background:linear-gradient(180deg,#3D55C4,#2A3C96);border:1.5px solid #6B7FE0;
+    box-shadow:0 8px 18px rgba(0,0,0,.45);padding:10px 12px;}
+  .cardpanel h6{text-align:center;font-size:17px;font-weight:900;letter-spacing:3px;color:#FFF;
+    text-shadow:0 2px 0 rgba(0,0,0,.35);}
+  .cardpanel .rare{text-align:center;font-size:9px;font-weight:800;color:#8FE06A;margin:3px 0 8px;}
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;}
+  .sgrid .row{display:flex;align-items:center;gap:5px;}
+  .sgrid .row i{width:16px;height:16px;border-radius:4px;flex:0 0 16px;
+    background:linear-gradient(180deg,#8FB4F0,#3E6FA8);border:1px solid #BBD2F2;}
+  .sgrid .row .k{font-size:8px;color:#D6DEF6;}
+  .sgrid .row .v{font-size:11px;font-weight:900;color:#FFF;margin-left:auto;}
+  .sgrid .row .d{font-size:8px;font-weight:800;color:#8FE06A;width:24px;text-align:right;}
+  .newc .cont-t{position:absolute;left:0;right:0;bottom:52px;text-align:center;
+    font-size:14px;font-weight:800;color:#FFF;letter-spacing:2px;}
+
+
+  /* ---- v2.2 布局修正：主界面分区避让 ---- */
+  .isle{top:236px;width:222px;height:168px;}
+  .prog{top:328px;}
+  .minibtn{top:350px;}
+  .minibtn.l{left:130px;} .minibtn.r{left:166px;}
+  .btn-battle{top:382px;}
+  .arena{top:356px;right:4px;width:88px;}
+  .arena .pb{height:26px;font-size:9px;}
+  .gifts{top:366px;left:6px;width:90px;gap:5px;}
+  .gift .g{width:28px;height:28px;}
+  .gift .t{font-size:6.5px;}
+  .rightcol{top:412px;right:4px;width:56px;gap:5px;}
+  .rc i{width:22px;height:22px;}
+  .rc{font-size:6.5px;}
+  .slots{bottom:60px;}
+  .slot{height:76px;}
+  .shoptop{display:flex;align-items:center;justify-content:center;}
+
+
+  /* ---- v2.2 主界面二次校正 ---- */
+  .prog{top:320px;gap:5px;white-space:nowrap;font-size:8.5px;}
+  .prog b{font-size:11.5px;}
+  .progbar{width:78px;}
+  .minibtn{top:344px;width:28px;height:22px;}
+  .minibtn.l{left:122px;} .minibtn.r{left:156px;}
+  .btn-battle{top:376px;width:166px;height:46px;}
+  .arena{top:338px;}
+  .gifts{top:358px;}
+  .rightcol{top:396px;}
+  .rc i{width:20px;height:20px;border-radius:6px;}
+  .rc{font-size:6.2px;gap:1px;}
+  .isle .rock{width:198px;height:48px;opacity:.9;}
+  .isle .grass{width:178px;height:60px;bottom:22px;}
+  .isle .tent{top:26px;border-left-width:15px;border-right-width:15px;border-bottom-width:26px;}
+  .isle .pond{left:34px;width:38px;height:18px;bottom:26px;}
+  .isle .fall{right:40px;width:20px;height:34px;bottom:32px;}
+  .hut{position:absolute;width:20px;height:14px;border-radius:2px;background:#C98A5E;
+    border:1px solid #7A5230;bottom:34px;}
+  .hut::before{content:"";position:absolute;left:-2px;top:-7px;width:0;height:0;
+    border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:8px solid #B4553C;}
+  .hut.a{left:96px;} .hut.b{left:126px;transform:scale(.85);}
+
+
+  /* ---- v2.2 主界面三次校正 ---- */
+  .isle{top:238px;}
+  .isle .tent{top:auto;bottom:58px;border-left-width:14px;border-right-width:14px;border-bottom-width:24px;}
+  .hut{bottom:56px;}
+  .rightcol{top:392px;gap:4px;}
+  .rc i{width:18px;height:18px;}
+  .rc{font-size:6px;gap:1px;}
+  .home::before{content:"";position:absolute;left:50%;top:238px;transform:translate(-50%,-50%);
+    width:320px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(150,120,255,.18),transparent 68%);}
+
+  /* ---- v2.2 主界面四次校正：右侧功能改为横排 ---- */
+  .rightcol{top:466px;right:6px;width:auto;flex-direction:row;gap:8px;}
+  .rc{flex:0 0 30px;}
+  .foot{gap:0;}
+
+  /* ---- v2.2 五次校正 ---- */
+  .rightcol{top:442px;}
+  .rc{flex:0 0 34px;}
+  .cd .up{top:auto;bottom:26px;height:11px;border-radius:2px;}
+
+  /* ---- v2.2 卡组页补足 ---- */
+  .cd.mini{height:82px;}
+  .subtabs{bottom:70px;}
+
+  /* ---- v2.2 卡组页二次 ---- */
+  .cd.mini{height:74px;}
+  .allcards{gap:6px;}
+  .cd.mini .sil{height:15px;width:12px;bottom:24px;}
+
+  /* ---- v2.2 卡组页三次 ---- */
+  .cd.mini{height:64px;}
+  .cd.mini .sil{height:12px;width:10px;bottom:20px;}
+  .cd.mini .sil::before{width:7px;height:7px;top:-6px;}
+  .cd.mini .nm{bottom:8px;height:11px;font-size:6.5px;}
+  .allcards{gap:5px;}
+
+  /* ---- v2.2 卡组页收尾 ---- */
+  .cd.mini{height:66px;}
+  .allhint{position:absolute;left:10px;right:10px;top:452px;text-align:center;
+    font-size:7.5px;color:#A9A3D0;letter-spacing:.5px;}
+
+
+  /* ================= 02/11 卡组（细节版） ================= */
+  .deck{background:radial-gradient(120% 72% at 50% 0%,#5C61BC,#464A96 52%,#353870 100%);}
+  .brandbar{position:absolute;top:0;left:0;right:0;height:20px;
+    background:linear-gradient(180deg,#8A8EDC,#6A6EC0);border-bottom:1px solid #B4B8F0;}
+  .res.four{padding:0 5px 0 3px;background:rgba(16,14,40,.5);border-color:rgba(200,206,255,.35);}
+  .i-dia{background:linear-gradient(180deg,#8FE0FF,#2E86C4);}
+  .deckhead{top:26px;}
+  .dtabs b{background:#3B3F8A;border:1px solid #9A9EE0;color:#C6C9F2;}
+  .dtabs b.on{background:linear-gradient(180deg,#FFD75E,#E0A020);color:#5A3200;border-color:#FFF0B8;}
+  .dtabs b.sel{background:#2E3280;color:#FFD75E;border-color:#FFD75E;}
+
+  .d2grid{position:absolute;left:8px;right:8px;top:70px;display:grid;
+    grid-template-columns:repeat(4,1fr);gap:7px 6px;z-index:5;}
+  .d2card{position:relative;height:104px;border-radius:6px;overflow:hidden;
+    background:linear-gradient(180deg,#3A3E7E,#252858);border:2px solid var(--rc);}
+  .d2card .idx{position:absolute;left:2px;top:2px;z-index:3;width:13px;height:13px;border-radius:50%;
+    background:linear-gradient(180deg,#6FD05A,#3E9E2A);border:1px solid #CDF5C0;color:#FFF;
+    font-size:7.5px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .d2card .art{position:absolute;left:0;right:0;top:0;height:72px;
+    background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%);}
+  .d2card .sil{position:absolute;left:50%;top:38px;transform:translateX(-50%);width:20px;height:26px;
+    border-radius:9px 9px 3px 3px;background:rgba(255,255,255,.88);}
+  .d2card .sil::before{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);
+    width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.88);}
+  .d2card .lv{position:absolute;left:3px;right:3px;bottom:15px;height:14px;border-radius:2px;
+    background:linear-gradient(180deg,#FFD75E,#E0971E);border:1px solid #FFF0B8;color:#5A3200;
+    font-size:7px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2;}
+  .d2card .fr{position:absolute;left:0;right:0;bottom:0;height:15px;background:var(--rc);
+    color:#FFF;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    text-shadow:0 1px 1px rgba(0,0,0,.3);}
+
+  .powerbar{position:absolute;left:8px;right:8px;top:288px;height:24px;border-radius:3px;
+    background:linear-gradient(180deg,#1E2150,#121532);border:1px solid #6C70B8;
+    display:flex;align-items:center;gap:6px;padding:0 7px;z-index:5;}
+  .powerbar span.k{font-size:8px;color:#C9CBF0;}
+  .powerbar b{font-size:13px;font-weight:900;color:#FFD75E;}
+  .powerbar .seal{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#FFE9A8,#B4821A);
+    border:1px solid #FFE9A8;}
+  .powerbar .pi{display:flex;gap:7px;margin-left:auto;font-size:7.5px;color:#D6D8FA;}
+  .powerbar .pi span{display:flex;align-items:center;gap:2px;}
+  .powerbar .pi i{width:9px;height:9px;border-radius:2px;background:#A8ACD8;display:block;}
+
+  /* 11 替换态 */
+  .deck2 .d2grid{grid-template-columns:repeat(4,1fr);}
+  .d2card.sm{height:88px;}
+  .d2card.sm .art{height:58px;}
+  .d2card.sm .sil{top:32px;width:18px;height:22px;}
+  .d2card.sm .sil::before{width:11px;height:11px;top:-8px;}
+
+  .swappanel{position:absolute;left:8px;right:8px;top:304px;bottom:80px;border-radius:10px;z-index:4;
+    background:linear-gradient(180deg,#8E92DA,#7074C4);border:1px solid #B8BCF4;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 14px rgba(0,0,0,.25);}
+  .swappanel h4{text-align:center;font-size:11px;font-weight:900;color:#2B2D5C;margin-top:9px;letter-spacing:1px;}
+  .swaprow{position:absolute;left:0;right:0;top:36px;height:146px;}
+  .swaprow .pick{position:absolute;left:50%;transform:translateX(-50%);width:88px;height:128px;
+    border-radius:6px;overflow:hidden;background:linear-gradient(180deg,#3A3E7E,#252858);
+    border:2px solid #6CBF4A;box-shadow:0 4px 10px rgba(0,0,0,.35);}
+  .swaprow .pick .art{position:absolute;left:0;right:0;top:0;height:88px;
+    background:radial-gradient(circle at 50% 80%,rgba(200,255,190,.28),transparent 62%);}
+  .swaprow .pick .sil{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:22px;height:28px;
+    border-radius:10px 10px 4px 4px;background:rgba(255,255,255,.9);}
+  .swaprow .pick .sil::before{content:"";position:absolute;left:50%;top:-10px;transform:translateX(-50%);
+    width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.9);}
+  .swaprow .pick .lv{position:absolute;left:3px;right:3px;bottom:16px;height:15px;border-radius:2px;
+    background:linear-gradient(180deg,#FFD75E,#E0971E);border:1px solid #FFF0B8;color:#5A3200;
+    font-size:7.5px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .swaprow .pick .fr{position:absolute;left:0;right:0;bottom:0;height:16px;background:#6CBF4A;
+    color:#FFF;font-size:7.5px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .uparrow{position:absolute;left:31px;top:46px;width:38px;height:38px;border-radius:9px;
+    background:linear-gradient(180deg,#7BE86A,#2E9E2A);border:2px solid #D2F8C4;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1E6E1A;}
+  .uparrow svg{width:20px;height:20px;stroke:#FFF;fill:none;stroke-width:3;}
+  .xbtn{position:absolute;right:31px;top:34px;width:30px;height:30px;border-radius:7px;
+    background:linear-gradient(180deg,#E8554C,#B32B24);border:2px solid #F8C0BB;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #7A1812;}
+  .xbtn svg{width:13px;height:13px;stroke:#FFF;stroke-width:3;fill:none;}
+  .deco{position:absolute;left:22px;right:22px;bottom:16px;height:30px;border-radius:8px;
+    background:rgba(28,30,70,.30);border:1px solid rgba(206,210,255,.35);
+    display:flex;align-items:center;justify-content:space-around;padding:0 6px;}
+  .deco i{width:17px;height:17px;border-radius:4px;background:#B6BAE8;opacity:.92;position:relative;}
+  .deco i{display:flex;align-items:center;justify-content:center;}
+  .deco i svg{width:11px;height:11px;stroke:#3E4288;fill:none;stroke-width:2.2;stroke-linecap:round;}
+  .deco i.n svg{stroke:#FFF}
+  .deco i.n::before{content:"1";position:absolute;right:-4px;top:-5px;width:11px;height:11px;border-radius:50%;
+    background:#3E6FE0;border:1px solid #fff;color:#fff;font-size:6.5px;line-height:9px;text-align:center;z-index:2;}
+
+  .nav2 span.on{background:linear-gradient(180deg,rgba(255,215,94,.92),rgba(224,160,32,.92));
+    color:#3A2200;border-radius:6px;margin:4px 3px;font-weight:800;}
+  .nav2 span.on svg{stroke:#3A2200;}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--sub);line-height:1.9;}
+  @media (max-width:820px){
+    body{padding:24px 12px 44px;}
+    .grid{gap:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <span class="tag">UI DESIGN v2.3 · 实机对照重做</span>
+  <h1>《城主争锋》UI 界面设计</h1>
+  <p class="lead">按你提供的《占城大师》实机截图逐屏重画：十一张界面（含结算、升级、新卡揭晓、卡组替换），布局、分区、元素层级与信息密度全部对位，只把文案、阵营与数值换成恩洛斯版本。尺寸按 1080 × 1920 基准等比缩到 360 × 640 展示，可直接作为研发交底。</p>
+</header>
+
+<section class="spec">
+  <div>
+    <h4>取色（自截图）</h4>
+    <div class="sw">
+      <i style="background:#2B2456"></i>底紫 #2B2456　
+      <i style="background:#3D55C4"></i>面板蓝 #3D55C4　
+      <i style="background:#FFC63F"></i>主金 #FFC63F　
+      <i style="background:#6CBF4A"></i>我方 #6CBF4A　
+      <i style="background:#D6453D"></i>敌方 #D6453D　
+      <i style="background:#35A7DC"></i>水域 #35A7DC　
+      <i style="background:#4A4E9E"></i>卡组页底 #4A4E9E
+    </div>
+  </div>
+  <div>
+    <h4>字号阶梯</h4>
+    <div class="type"><b>56</b> 界面主标题　<b>40</b> 战力/价格　<b>28</b> 正文　<b>24</b> 卡面　<b>22</b> 最小；数字等宽，倒计时不抖位</div>
+  </div>
+  <div>
+    <h4>栅格与战场</h4>
+    <div class="type">1080 × 1920，安全区上 64 下 48；底部导航 58px；卡片圆角 6px，面板圆角 14px；战场六边形 <b>9 × 16 = 144 格</b></div>
+  </div>
+</section>
+
+<div class="grid">
+
+<!-- ================= 01 主界面 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone home">
+      <div class="camp"><b>1</b><span>0/100</span></div>
+      <div class="resrow">
+        <span class="res"><i class="i-wood"></i>120</span>
+        <span class="res"><i class="i-gem"></i>7</span>
+        <span class="res"><i class="i-gold"></i>105</span>
+      </div>
+
+      <div class="pc">
+        <span class="av"></span>
+        <span class="nm">Jarl_恩洛斯</span>
+        <span class="pw">战力<b>10131</b></span>
+        <span class="ti"><i></i>头衔<b>6</b></span>
+      </div>
+
+      <div class="isle">
+        <div class="rock"></div>
+        <div class="grass"></div>
+        <div class="pond"></div>
+        <div class="tent"></div>
+        <div class="hut a"></div>
+        <div class="hut b"></div>
+        <div class="fall"></div>
+        <div class="tree" style="left:26px;bottom:44px;"></div>
+        <div class="tree" style="left:44px;bottom:52px;transform:scale(.85);"></div>
+        <div class="tree" style="left:60px;bottom:40px;transform:scale(.75);"></div>
+      </div>
+
+      <div class="prog">
+        <span>建设</span><span class="progbar"><i></i></span><b>6/25</b><span>成功 +3</span>
+      </div>
+      <div class="minibtn l"></div>
+      <div class="minibtn r"></div>
+
+      <div class="gifts">
+        <div class="gift"><span class="g"></span><span class="t"><b>新人礼包</b>3 天 00:23</span><span class="bd">3</span></div>
+        <div class="gift"><span class="g b"></span><span class="t"><b>每日星辉</b>每日 05:00</span><span class="bd">1</span></div>
+        <div class="gift"><span class="g c"></span><span class="t"><b>周卡</b>剩 6 天</span><span class="bd">2</span></div>
+      </div>
+
+      <button class="btn-battle">玩家对战</button>
+
+      <div class="arena">
+        <div class="rb">竞技场 4 解锁</div>
+        <div class="pb">赛季模式</div>
+      </div>
+
+      <div class="rightcol">
+        <div class="rc"><i></i>分享有礼</div>
+        <div class="rc"><i></i>新手礼包</div>
+        <div class="rc"><i></i>激活码</div>
+      </div>
+
+      <div class="slots">
+        <div class="slot on"><span class="cap">1 分</span><span class="nm">竞技场 1</span><span class="sub">点击解锁</span></div>
+        <div class="slot"><span class="nm" style="color:#9FA8D8">空槽位</span></div>
+        <div class="slot"><span class="nm" style="color:#9FA8D8">空槽位</span></div>
+        <div class="slot"><span class="nm" style="color:#9FA8D8">空槽位</span></div>
+      </div>
+
+      <div class="nav">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>商店</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><rect x="4" y="6" width="11" height="14" rx="2"/><path d="M9 4h11v14"/></svg>卡牌</span>
+        <span class="on big"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD75E" stroke-width="2.4"><path d="M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>战斗</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M4 20V10h4v10M10 20V6h4v14M16 20v-8h4v8"/></svg>领地</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>排名</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>01</em>主界面</h3>
+    <p class="from">对位实机：币条 + 营地计数 → 玩家名牌 → 城镇岛屿 → 三列侧栏 → 竞技场槽位 → 五页签</p>
+    <ul>
+      <li>币条固定右上角三枚（木材 / 宝石 / 金币），左上角留营地计数 <b>0/100</b>，两处都不随版本增减。</li>
+      <li>玩家名牌是向左收口的箭头形，放头像、昵称、<b>战力 10131</b> 与头衔，位置压在岛屿左上，避免和币条打架。</li>
+      <li>岛屿下方是建造进度 <b>6/25</b> 与「成功 +3」的即时反馈，让局外也有可推进的数值。</li>
+      <li>左列三个带红点的礼包、右列三个功能入口、下方四个竞技场槽位，构成主界面的全部次级入口，一屏不超过 5 个红色提示。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 02 卡组 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone deck">
+      <div class="brandbar"></div>
+      <div class="resrow" style="top:3px;">
+        <span class="res four"><i class="i-wood"></i>3</span>
+        <span class="res four"><i class="i-gem"></i>64</span>
+        <span class="res four"><i class="i-gold"></i>100</span>
+        <span class="res four"><i class="i-dia"></i>1300</span>
+      </div>
+
+      <div class="deckhead">
+        <span class="tt">牌组</span>
+        <span class="dtabs"><b class="on">1</b><b class="sel">2</b><b>3</b><b>4</b><b>5</b></span>
+        <span class="rec">推荐阵容</span>
+      </div>
+
+      <div class="d2grid">
+        <div class="d2card" style="--rc:#6CBF4A">
+          <span class="idx">1</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#8A7A5E,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/4</span>
+        </div>
+        <div class="d2card" style="--rc:#6CBF4A">
+          <span class="idx">2</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#8A5E3E,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">3/4</span>
+        </div>
+        <div class="d2card" style="--rc:#6CBF4A">
+          <span class="idx">3</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#5E7A8A,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/5</span>
+        </div>
+        <div class="d2card" style="--rc:#4A9BE0">
+          <span class="idx">4</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#4A7A9E,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/6</span>
+        </div>
+        <div class="d2card" style="--rc:#4A9BE0">
+          <span class="idx">5</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#5E6E96,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">1/6</span>
+        </div>
+        <div class="d2card" style="--rc:#A45FD8">
+          <span class="idx">6</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#7A5EA8,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/8</span>
+        </div>
+        <div class="d2card" style="--rc:#F0B429">
+          <span class="idx">7</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#A8823E,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/10</span>
+        </div>
+        <div class="d2card" style="--rc:#4A9BE0">
+          <span class="idx">8</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#5E7E96,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">2/6</span>
+        </div>
+      </div>
+
+      <div class="powerbar">
+        <span class="k">战力</span><b>10172</b><span class="seal"></span>
+        <span class="pi"><span><i></i>3</span><span><i></i>3</span><span><i></i>1</span><span><i></i>4</span></span>
+      </div>
+
+      <div class="allh" style="top:320px;">所有卡牌</div>
+      <div class="allcards" style="top:336px;grid-template-columns:repeat(4,1fr);gap:6px;">
+        <div class="d2card mini" style="--rc:#3E4270"><span class="fr">未解锁</span></div>
+        <div class="d2card mini" style="--rc:#3E4270"><span class="fr">未解锁</span></div>
+        <div class="d2card mini" style="--rc:#3E4270"><span class="fr">未解锁</span></div>
+        <div class="d2card mini" style="--rc:#3E4270"><span class="fr">未解锁</span></div>
+        <div class="d2card mini" style="--rc:#3E4270"><span class="fr">未解锁</span></div>
+        <div class="d2card mini" style="--rc:#3E4270"><span class="fr">未解锁</span></div>
+        <div class="d2card mini" style="--rc:#3E4270"><span class="fr">未解锁</span></div>
+        <div class="d2card mini" style="--rc:#3E4270"><span class="fr">未解锁</span></div>
+      </div>
+
+      <div class="subtabs" style="bottom:96px;"><b>兵种</b><b>神器</b><b>建筑</b></div>
+
+      <div class="nav">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>商店</span>
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD75E" stroke-width="2"><rect x="4" y="6" width="10" height="13" rx="2"/><path d="M9 4h10v13"/></svg>卡牌</span>
+        <span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2.4"><path d="M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>战斗</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M4 20V10h4v10M10 20V6h4v14M16 20v-8h4v8"/></svg>领地</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>排名</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>02</em>卡组</h3>
+    <p class="from">对位实机：四币条 → 牌组五页签 → 4 × 2 卡槽（编号 + 等级 + 碎片）→ 战力条 → 所有卡牌 → 子页签</p>
+    <ul>
+      <li>卡面结构固定为四段：<b>左上角编号圆章</b>（卡组里的第几张）、立绘、<b>金框「等级 N」</b>、底部稀有度色碎片条。除这四段外卡面不出现任何文字，属性全部收进点击后的详情弹窗。</li>
+      <li>稀有度只影响<b>外框色与碎片条色</b>：绿普通、蓝稀有、紫史诗、金传说。编号章统一绿色，不随稀有度变，否则一屏会出现两种红绿混淆的色块。</li>
+      <li>页签做成 1–5 的编号圆，当前页签用金色实心，切走后留描边空心态，玩家能同时看出「在用哪个」和「一共几套」。</li>
+      <li>战力条改成<b>黑底横条</b>压住卡组下沿，把战力与四个构成图标锁在同一行，滚动卡组时不跟着动。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 03 卡牌详情 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone detail">
+      <div class="sun"></div>
+      <div class="tags"><b>近战</b><b>人类</b></div>
+
+      <div class="panel">
+        <div class="top"><h4>龙骑士</h4><span class="x">×</span></div>
+        <div class="pwbar">战力：<b>7587</b></div>
+        <div class="lvrow"><span>等级 1</span><span class="r">传奇 · 卡牌</span></div>
+        <div class="pl"><i></i></div>
+
+        <div class="stats">
+          <div class="st"><i></i><span class="k">建筑血量<br><span class="v">3900</span> <span class="d">+1170</span></span></div>
+          <div class="st"><i></i><span class="k">生产时间<br><span class="v">40</span></span></div>
+          <div class="st"><i></i><span class="k">攻击力<br><span class="v">100</span> <span class="d">+50</span></span></div>
+          <div class="st"><i></i><span class="k">单位血量<br><span class="v">1300</span> <span class="d">+390</span></span></div>
+          <div class="st"><i></i><span class="k">速度<br><span class="v">2.4</span></span></div>
+          <div class="st"><i></i><span class="k">攻击范围<br><span class="v">1</span></span></div>
+        </div>
+
+        <div class="skillbox">
+          <h6>技能</h6>
+          <div class="hexes">
+            <span class="hx on">8</span><span class="hx off">·</span><span class="hx off">·</span>
+            <span class="hx off">·</span><span class="hx off">·</span><span class="hx off">·</span>
+          </div>
+        </div>
+
+        <button class="upbtn"><s></s>升级</button>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>03</em>卡牌详情</h3>
+    <p class="from">对位实机：标签 → 标题与关闭 → 战力条 → 等级与稀有度 → 属性六宫格 → 技能 → 升级</p>
+    <ul>
+      <li>弹层从底部升起，占屏 66%，顶部露出卡面立绘和金色光晕，让玩家知道自己在看哪张卡。</li>
+      <li>属性固定六格，<b>左列建筑、右列单位</b>：建筑血量 / 生产时间 / 攻击力 / 单位血量 / 速度 / 攻击范围，位置不随卡牌变化。</li>
+      <li>升级增益（+1170、+50）用绿字贴在数值右侧，是玩家判断「值不值得升」的唯一依据，必须常驻显示。</li>
+      <li>技能改成六边形，已解锁亮金、未解锁压暗；等级进度条压在稀有度下方，和卡面进度同源。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 04 商店 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone shop">
+      <div class="shoptop"><span style="font-size:12px;font-weight:900;letter-spacing:3px;color:#FFE9B8;">商店</span></div>
+      <div class="resrow" style="top:10px;">
+        <span class="res"><i class="i-wood"></i>120</span>
+        <span class="res"><i class="i-gem"></i>7</span>
+        <span class="res"><i class="i-gold"></i>105</span>
+      </div>
+
+      <div class="goods">
+        <div class="good">
+          <div class="glow"></div>
+          <div class="icons"><i></i><i></i><i></i></div>
+          <div class="mini3"><div class="mc"><b>¥30</b></div><div class="mc"><b>¥30</b></div><div class="mc"><b>¥100</b></div></div>
+          <div class="titlebar">月卡</div>
+          <div class="buy">¥ 68</div>
+        </div>
+
+        <div class="good">
+          <div class="sticker">限时<br>礼包</div>
+          <div class="time">剩 3 时 25 分</div>
+          <div class="glow"></div>
+          <div class="fig" style="background:linear-gradient(180deg,#E8C98A,#B08A4A);"></div>
+          <div class="avail">5/5 可用</div>
+          <div class="mini3"><div class="mc"><b>¥30</b></div><div class="mc"><b>¥30</b></div><div class="mc"><b>¥100</b></div></div>
+          <div class="titlebar">城堡礼包</div>
+          <div class="buy">¥ 68</div>
+        </div>
+
+        <div class="good">
+          <div class="time">剩 3 时 25 分</div>
+          <div class="glow"></div>
+          <div class="fig" style="background:linear-gradient(180deg,#9FD8A8,#3E8A52);"></div>
+          <div class="avail">5/5 可用</div>
+          <div class="mini3"><div class="mc"><b>¥30</b></div><div class="mc"><b>¥30</b></div><div class="mc"><b>¥100</b></div></div>
+          <div class="titlebar">墓园卡包</div>
+          <div class="buy">¥ 68</div>
+        </div>
+      </div>
+
+      <div class="shoptab"><b class="on">特卖</b><b>基础</b></div>
+
+      <div class="nav">
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD75E" stroke-width="2"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>商店</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><rect x="4" y="6" width="11" height="14" rx="2"/><path d="M9 4h11v14"/></svg>卡牌</span>
+        <span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2.4"><path d="M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>战斗</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M4 20V10h4v10M10 20V6h4v14M16 20v-8h4v8"/></svg>领地</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>排名</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>04</em>商店</h3>
+    <p class="from">对位实机：横向大卡 → 金色标题条 → 价格按钮压右下 → 特卖/基础页签</p>
+    <ul>
+      <li>商品卡是<b>横向大卡</b>，不是列表行：左侧立绘、右上角子商品三连、底部横贯金色标题条，价格按钮压在标题条右端。</li>
+      <li>限时商品在右上角挂旋转贴纸、左上角写剩余时间，两个提示不重复表意。</li>
+      <li>子商品（¥30 / ¥30 / ¥100）用迷你卡并列，价格写在卡底，让玩家一眼看出礼包比单买便宜多少。</li>
+      <li>页签只有「特卖 / 基础」两个，其余分类下沉到基础页里，避免顶部变成四五个页签的迷宫。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 05 排行榜 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone rank">
+      <div class="resrow">
+        <span class="res"><i class="i-wood"></i>120</span>
+        <span class="res"><i class="i-gem"></i>7</span>
+        <span class="res"><i class="i-gold"></i>105</span>
+      </div>
+
+      <div class="rscene">
+        <div class="banner"></div>
+        <div class="shield"></div>
+        <div class="rname">Jarl_恩洛斯</div>
+      </div>
+
+      <div class="rlist">
+        <div class="rrow"><span class="no">1</span><span class="av"></span><span class="nm">广妹小婗</span><span class="tr"><i></i>24</span></div>
+        <div class="rrow"><span class="no">2</span><span class="av"></span><span class="nm">Ice</span><span class="tr"><i></i>23</span></div>
+        <div class="rrow"><span class="no">3</span><span class="av"></span><span class="nm">kiko</span><span class="tr"><i></i>23</span></div>
+        <div class="rrow"><span class="no">4</span><span class="av"></span><span class="nm">Scythor</span><span class="tr"><i></i>23</span></div>
+        <div class="rrow"><span class="no">5</span><span class="av"></span><span class="nm">Hydra</span><span class="tr"><i></i>23</span></div>
+        <div class="rrow me"><span class="no">75</span><span class="av"></span><span class="nm">Jarl_恩洛斯</span><span class="tr"><i></i>6</span></div>
+      </div>
+
+      <div class="nav">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>商店</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><rect x="4" y="6" width="11" height="14" rx="2"/><path d="M9 4h11v14"/></svg>卡牌</span>
+        <span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2.4"><path d="M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>战斗</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M4 20V10h4v10M10 20V6h4v14M16 20v-8h4v8"/></svg>领地</span>
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD75E" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>排名</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>05</em>排行榜</h3>
+    <p class="from">对位实机：奖杯舞台 → 名次列表 → 我的行高亮</p>
+    <ul>
+      <li>上半屏是纯展示的奖杯舞台，占 45% 高度，作用是给排名一个仪式感，不放任何可点元素。</li>
+      <li>列表行高 38，五个信息：名次、头像、昵称、奖杯数；名次用深底金字，其余行同色，只有「我」换整行金底。</li>
+      <li>「我」的行必须始终可见——固定在列表底部，不跟随名次滚走，实机也是这么处理的。</li>
+      <li>奖杯数放在行右端形成竖列，玩家扫一眼就知道自己和上一名差多少。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 06 匹配 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone match">
+      <div class="vswrap">
+        <div class="vb e">
+          <span class="av"></span>
+          <span class="info">
+            <span class="r1"><b>头衔 13</b><span class="tr"><i></i>13</span></span>
+            <span class="r2"><span><i></i>2</span><span><i></i>3</span><span><i></i>3</span><span><i></i>4</span></span>
+          </span>
+          <span class="art" style="background:linear-gradient(160deg,#C9A0F0,#6B3FA8);"></span>
+          <span class="name">Malcom_墓园</span>
+          <span class="pw">战力 7973</span>
+        </div>
+
+        <div class="vb p">
+          <span class="av"></span>
+          <span class="info">
+            <span class="r1"><b>头衔 6</b><span class="tr"><i></i>6</span></span>
+            <span class="r2"><span><i></i>2</span><span><i></i>3</span><span><i></i>3</span><span><i></i>4</span></span>
+          </span>
+          <span class="art" style="background:linear-gradient(160deg,#9BE6C0,#2E9E6A);"></span>
+          <span class="name">Jarl_恩洛斯</span>
+          <span class="pw">战力 10131</span>
+        </div>
+      </div>
+
+      <div class="nav" style="background:linear-gradient(180deg,#F2F6FA,#DCE6F0);border-top:2px solid #C9D6E4;">
+        <span style="color:#8A97A8"><svg viewBox="0 0 24 24" fill="none" stroke="#8A97A8" stroke-width="2"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>商店</span>
+        <span style="color:#8A97A8"><svg viewBox="0 0 24 24" fill="none" stroke="#8A97A8" stroke-width="2"><rect x="4" y="6" width="11" height="14" rx="2"/><path d="M9 4h11v14"/></svg>卡牌</span>
+        <span class="big" style="color:#8A97A8"><svg viewBox="0 0 24 24" fill="none" stroke="#8A97A8" stroke-width="2.4"><path d="M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>战斗</span>
+        <span style="color:#8A97A8"><svg viewBox="0 0 24 24" fill="none" stroke="#8A97A8" stroke-width="2"><path d="M4 20V10h4v10M10 20V6h4v14M16 20v-8h4v8"/></svg>领地</span>
+        <span style="color:#8A97A8"><svg viewBox="0 0 24 24" fill="none" stroke="#8A97A8" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>排名</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>06</em>匹配加载</h3>
+    <p class="from">对位实机：上下两条阵营色带 + 名牌压在色带下沿 + 族裔构成图标</p>
+    <ul>
+      <li>敌方用绿带、我方用蓝带，两条色带左右收口成箭头、方向相对——这是实机里最有效的「对立」暗示，不要改成两张平行卡。</li>
+      <li>每条带只有四个信息：头衔、奖杯数、族裔构成、战力；昵称压在色带下沿外侧，避免和内部信息抢位。</li>
+      <li>我方色带右端钉的是宝物，敌方放阵营徽记，位置对称但内容不同，用来提示「这局我带了什么」。</li>
+      <li>背景用云层而非纯色，加载超过 3 秒时云层缓慢右移，把等待变成动画而不是干等。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 07 对局 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone battle">
+      <div class="hud">
+        <div class="tm"><span>时间剩余</span><b>1:53</b></div>
+
+        <div class="pplate"><span class="av"></span><span class="nm">Jarl_恩洛斯</span></div>
+        <div class="eplate"><span class="nm">Malcom_墓园</span><span class="av"></span></div>
+
+        <span class="hp l"><i></i><em></em></span>
+        <span class="hp r"><i></i><em></em></span>
+        <span class="score l"><i></i>21</span>
+        <span class="score r">9<i></i></span>
+        <span class="meta l"><span><i></i>3/100</span></span>
+        <span class="meta r"><span><i></i>3/100</span></span>
+        <span class="book"></span>
+      </div>
+
+      <div class="mapwrap"><svg viewBox="0 0 360 448" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="448" fill="#C1493F"/><rect y="168" width="360" height="280" fill="#78C24D"/><polygon points="80.0,14.5 70.0,28.5 50.0,28.5 40.0,14.5 50.0,0.5 70.0,0.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,28.5 100.0,42.5 80.0,42.5 70.0,28.5 80.0,14.5 100.0,14.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,14.5 130.0,28.5 110.0,28.5 100.0,14.5 110.0,0.5 130.0,0.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,28.5 160.0,42.5 140.0,42.5 130.0,28.5 140.0,14.5 160.0,14.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,14.5 190.0,28.5 170.0,28.5 160.0,14.5 170.0,0.5 190.0,0.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,28.5 220.0,42.5 200.0,42.5 190.0,28.5 200.0,14.5 220.0,14.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,14.5 250.0,28.5 230.0,28.5 220.0,14.5 230.0,0.5 250.0,0.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,28.5 280.0,42.5 260.0,42.5 250.0,28.5 260.0,14.5 280.0,14.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,14.5 310.0,28.5 290.0,28.5 280.0,14.5 290.0,0.5 310.0,0.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,42.5 70.0,56.5 50.0,56.5 40.0,42.5 50.0,28.5 70.0,28.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,56.5 100.0,70.5 80.0,70.5 70.0,56.5 80.0,42.5 100.0,42.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,42.5 130.0,56.5 110.0,56.5 100.0,42.5 110.0,28.5 130.0,28.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,56.5 160.0,70.5 140.0,70.5 130.0,56.5 140.0,42.5 160.0,42.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,42.5 190.0,56.5 170.0,56.5 160.0,42.5 170.0,28.5 190.0,28.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,56.5 220.0,70.5 200.0,70.5 190.0,56.5 200.0,42.5 220.0,42.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,42.5 250.0,56.5 230.0,56.5 220.0,42.5 230.0,28.5 250.0,28.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,56.5 280.0,70.5 260.0,70.5 250.0,56.5 260.0,42.5 280.0,42.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,42.5 310.0,56.5 290.0,56.5 280.0,42.5 290.0,28.5 310.0,28.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,70.5 70.0,84.5 50.0,84.5 40.0,70.5 50.0,56.5 70.0,56.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,84.5 100.0,98.5 80.0,98.5 70.0,84.5 80.0,70.5 100.0,70.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,70.5 130.0,84.5 110.0,84.5 100.0,70.5 110.0,56.5 130.0,56.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,84.5 160.0,98.5 140.0,98.5 130.0,84.5 140.0,70.5 160.0,70.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,70.5 190.0,84.5 170.0,84.5 160.0,70.5 170.0,56.5 190.0,56.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,84.5 220.0,98.5 200.0,98.5 190.0,84.5 200.0,70.5 220.0,70.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,70.5 250.0,84.5 230.0,84.5 220.0,70.5 230.0,56.5 250.0,56.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,84.5 280.0,98.5 260.0,98.5 250.0,84.5 260.0,70.5 280.0,70.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,70.5 310.0,84.5 290.0,84.5 280.0,70.5 290.0,56.5 310.0,56.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,98.5 70.0,112.5 50.0,112.5 40.0,98.5 50.0,84.5 70.0,84.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,112.5 100.0,126.5 80.0,126.5 70.0,112.5 80.0,98.5 100.0,98.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,98.5 130.0,112.5 110.0,112.5 100.0,98.5 110.0,84.5 130.0,84.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,112.5 160.0,126.5 140.0,126.5 130.0,112.5 140.0,98.5 160.0,98.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,98.5 190.0,112.5 170.0,112.5 160.0,98.5 170.0,84.5 190.0,84.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,112.5 220.0,126.5 200.0,126.5 190.0,112.5 200.0,98.5 220.0,98.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,98.5 250.0,112.5 230.0,112.5 220.0,98.5 230.0,84.5 250.0,84.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,112.5 280.0,126.5 260.0,126.5 250.0,112.5 260.0,98.5 280.0,98.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,98.5 310.0,112.5 290.0,112.5 280.0,98.5 290.0,84.5 310.0,84.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,126.5 70.0,140.5 50.0,140.5 40.0,126.5 50.0,112.5 70.0,112.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,140.5 100.0,154.5 80.0,154.5 70.0,140.5 80.0,126.5 100.0,126.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,126.5 130.0,140.5 110.0,140.5 100.0,126.5 110.0,112.5 130.0,112.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,140.5 160.0,154.5 140.0,154.5 130.0,140.5 140.0,126.5 160.0,126.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,126.5 190.0,140.5 170.0,140.5 160.0,126.5 170.0,112.5 190.0,112.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,140.5 220.0,154.5 200.0,154.5 190.0,140.5 200.0,126.5 220.0,126.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,126.5 250.0,140.5 230.0,140.5 220.0,126.5 230.0,112.5 250.0,112.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,140.5 280.0,154.5 260.0,154.5 250.0,140.5 260.0,126.5 280.0,126.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,126.5 310.0,140.5 290.0,140.5 280.0,126.5 290.0,112.5 310.0,112.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,154.5 70.0,168.5 50.0,168.5 40.0,154.5 50.0,140.5 70.0,140.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,168.5 100.0,182.5 80.0,182.5 70.0,168.5 80.0,154.5 100.0,154.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,154.5 130.0,168.5 110.0,168.5 100.0,154.5 110.0,140.5 130.0,140.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,168.5 160.0,182.5 140.0,182.5 130.0,168.5 140.0,154.5 160.0,154.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,154.5 190.0,168.5 170.0,168.5 160.0,154.5 170.0,140.5 190.0,140.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,168.5 220.0,182.5 200.0,182.5 190.0,168.5 200.0,154.5 220.0,154.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,154.5 250.0,168.5 230.0,168.5 220.0,154.5 230.0,140.5 250.0,140.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,168.5 280.0,182.5 260.0,182.5 250.0,168.5 260.0,154.5 280.0,154.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,154.5 310.0,168.5 290.0,168.5 280.0,154.5 290.0,140.5 310.0,140.5" fill="#C1493F" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,182.5 70.0,196.5 50.0,196.5 40.0,182.5 50.0,168.5 70.0,168.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,196.5 100.0,210.5 80.0,210.5 70.0,196.5 80.0,182.5 100.0,182.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,182.5 130.0,196.5 110.0,196.5 100.0,182.5 110.0,168.5 130.0,168.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,196.5 160.0,210.5 140.0,210.5 130.0,196.5 140.0,182.5 160.0,182.5" fill="#2E9BD6" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,182.5 190.0,196.5 170.0,196.5 160.0,182.5 170.0,168.5 190.0,168.5" fill="#2E9BD6" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,196.5 220.0,210.5 200.0,210.5 190.0,196.5 200.0,182.5 220.0,182.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,182.5 250.0,196.5 230.0,196.5 220.0,182.5 230.0,168.5 250.0,168.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,196.5 280.0,210.5 260.0,210.5 250.0,196.5 260.0,182.5 280.0,182.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,182.5 310.0,196.5 290.0,196.5 280.0,182.5 290.0,168.5 310.0,168.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,210.5 70.0,224.5 50.0,224.5 40.0,210.5 50.0,196.5 70.0,196.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,224.5 100.0,238.5 80.0,238.5 70.0,224.5 80.0,210.5 100.0,210.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,210.5 130.0,224.5 110.0,224.5 100.0,210.5 110.0,196.5 130.0,196.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,224.5 160.0,238.5 140.0,238.5 130.0,224.5 140.0,210.5 160.0,210.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,210.5 190.0,224.5 170.0,224.5 160.0,210.5 170.0,196.5 190.0,196.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,224.5 220.0,238.5 200.0,238.5 190.0,224.5 200.0,210.5 220.0,210.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,210.5 250.0,224.5 230.0,224.5 220.0,210.5 230.0,196.5 250.0,196.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,224.5 280.0,238.5 260.0,238.5 250.0,224.5 260.0,210.5 280.0,210.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,210.5 310.0,224.5 290.0,224.5 280.0,210.5 290.0,196.5 310.0,196.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,238.5 70.0,252.5 50.0,252.5 40.0,238.5 50.0,224.5 70.0,224.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,252.5 100.0,266.5 80.0,266.5 70.0,252.5 80.0,238.5 100.0,238.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,238.5 130.0,252.5 110.0,252.5 100.0,238.5 110.0,224.5 130.0,224.5" fill="#C3C9D2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,252.5 160.0,266.5 140.0,266.5 130.0,252.5 140.0,238.5 160.0,238.5" fill="#C3C9D2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,238.5 190.0,252.5 170.0,252.5 160.0,238.5 170.0,224.5 190.0,224.5" fill="#C3C9D2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,252.5 220.0,266.5 200.0,266.5 190.0,252.5 200.0,238.5 220.0,238.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,238.5 250.0,252.5 230.0,252.5 220.0,238.5 230.0,224.5 250.0,224.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,252.5 280.0,266.5 260.0,266.5 250.0,252.5 260.0,238.5 280.0,238.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,238.5 310.0,252.5 290.0,252.5 280.0,238.5 290.0,224.5 310.0,224.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,266.5 70.0,280.5 50.0,280.5 40.0,266.5 50.0,252.5 70.0,252.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,280.5 100.0,294.5 80.0,294.5 70.0,280.5 80.0,266.5 100.0,266.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,266.5 130.0,280.5 110.0,280.5 100.0,266.5 110.0,252.5 130.0,252.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,280.5 160.0,294.5 140.0,294.5 130.0,280.5 140.0,266.5 160.0,266.5" fill="#C3C9D2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,266.5 190.0,280.5 170.0,280.5 160.0,266.5 170.0,252.5 190.0,252.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,280.5 220.0,294.5 200.0,294.5 190.0,280.5 200.0,266.5 220.0,266.5" fill="#C3C9D2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,266.5 250.0,280.5 230.0,280.5 220.0,266.5 230.0,252.5 250.0,252.5" fill="#C3C9D2" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,280.5 280.0,294.5 260.0,294.5 250.0,280.5 260.0,266.5 280.0,266.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,266.5 310.0,280.5 290.0,280.5 280.0,266.5 290.0,252.5 310.0,252.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,294.5 70.0,308.5 50.0,308.5 40.0,294.5 50.0,280.5 70.0,280.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,308.5 100.0,322.5 80.0,322.5 70.0,308.5 80.0,294.5 100.0,294.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,294.5 130.0,308.5 110.0,308.5 100.0,294.5 110.0,280.5 130.0,280.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,308.5 160.0,322.5 140.0,322.5 130.0,308.5 140.0,294.5 160.0,294.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,294.5 190.0,308.5 170.0,308.5 160.0,294.5 170.0,280.5 190.0,280.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,308.5 220.0,322.5 200.0,322.5 190.0,308.5 200.0,294.5 220.0,294.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,294.5 250.0,308.5 230.0,308.5 220.0,294.5 230.0,280.5 250.0,280.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,308.5 280.0,322.5 260.0,322.5 250.0,308.5 260.0,294.5 280.0,294.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,294.5 310.0,308.5 290.0,308.5 280.0,294.5 290.0,280.5 310.0,280.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,322.5 70.0,336.5 50.0,336.5 40.0,322.5 50.0,308.5 70.0,308.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,336.5 100.0,350.5 80.0,350.5 70.0,336.5 80.0,322.5 100.0,322.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,322.5 130.0,336.5 110.0,336.5 100.0,322.5 110.0,308.5 130.0,308.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,336.5 160.0,350.5 140.0,350.5 130.0,336.5 140.0,322.5 160.0,322.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,322.5 190.0,336.5 170.0,336.5 160.0,322.5 170.0,308.5 190.0,308.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,336.5 220.0,350.5 200.0,350.5 190.0,336.5 200.0,322.5 220.0,322.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,322.5 250.0,336.5 230.0,336.5 220.0,322.5 230.0,308.5 250.0,308.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,336.5 280.0,350.5 260.0,350.5 250.0,336.5 260.0,322.5 280.0,322.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,322.5 310.0,336.5 290.0,336.5 280.0,322.5 290.0,308.5 310.0,308.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,350.5 70.0,364.5 50.0,364.5 40.0,350.5 50.0,336.5 70.0,336.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,364.5 100.0,378.5 80.0,378.5 70.0,364.5 80.0,350.5 100.0,350.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,350.5 130.0,364.5 110.0,364.5 100.0,350.5 110.0,336.5 130.0,336.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,364.5 160.0,378.5 140.0,378.5 130.0,364.5 140.0,350.5 160.0,350.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,350.5 190.0,364.5 170.0,364.5 160.0,350.5 170.0,336.5 190.0,336.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,364.5 220.0,378.5 200.0,378.5 190.0,364.5 200.0,350.5 220.0,350.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,350.5 250.0,364.5 230.0,364.5 220.0,350.5 230.0,336.5 250.0,336.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,364.5 280.0,378.5 260.0,378.5 250.0,364.5 260.0,350.5 280.0,350.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,350.5 310.0,364.5 290.0,364.5 280.0,350.5 290.0,336.5 310.0,336.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,378.5 70.0,392.5 50.0,392.5 40.0,378.5 50.0,364.5 70.0,364.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,392.5 100.0,406.5 80.0,406.5 70.0,392.5 80.0,378.5 100.0,378.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,378.5 130.0,392.5 110.0,392.5 100.0,378.5 110.0,364.5 130.0,364.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,392.5 160.0,406.5 140.0,406.5 130.0,392.5 140.0,378.5 160.0,378.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,378.5 190.0,392.5 170.0,392.5 160.0,378.5 170.0,364.5 190.0,364.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,392.5 220.0,406.5 200.0,406.5 190.0,392.5 200.0,378.5 220.0,378.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,378.5 250.0,392.5 230.0,392.5 220.0,378.5 230.0,364.5 250.0,364.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,392.5 280.0,406.5 260.0,406.5 250.0,392.5 260.0,378.5 280.0,378.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,378.5 310.0,392.5 290.0,392.5 280.0,378.5 290.0,364.5 310.0,364.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,406.5 70.0,420.5 50.0,420.5 40.0,406.5 50.0,392.5 70.0,392.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,420.5 100.0,434.5 80.0,434.5 70.0,420.5 80.0,406.5 100.0,406.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,406.5 130.0,420.5 110.0,420.5 100.0,406.5 110.0,392.5 130.0,392.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,420.5 160.0,434.5 140.0,434.5 130.0,420.5 140.0,406.5 160.0,406.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,406.5 190.0,420.5 170.0,420.5 160.0,406.5 170.0,392.5 190.0,392.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,420.5 220.0,434.5 200.0,434.5 190.0,420.5 200.0,406.5 220.0,406.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,406.5 250.0,420.5 230.0,420.5 220.0,406.5 230.0,392.5 250.0,392.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,420.5 280.0,434.5 260.0,434.5 250.0,420.5 260.0,406.5 280.0,406.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,406.5 310.0,420.5 290.0,420.5 280.0,406.5 290.0,392.5 310.0,392.5" fill="#2E9BD6" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="80.0,434.5 70.0,448.5 50.0,448.5 40.0,434.5 50.0,420.5 70.0,420.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="110.0,448.5 100.0,462.5 80.0,462.5 70.0,448.5 80.0,434.5 100.0,434.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="140.0,434.5 130.0,448.5 110.0,448.5 100.0,434.5 110.0,420.5 130.0,420.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="170.0,448.5 160.0,462.5 140.0,462.5 130.0,448.5 140.0,434.5 160.0,434.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="200.0,434.5 190.0,448.5 170.0,448.5 160.0,434.5 170.0,420.5 190.0,420.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="230.0,448.5 220.0,462.5 200.0,462.5 190.0,448.5 200.0,434.5 220.0,434.5" fill="#78C24D" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="260.0,434.5 250.0,448.5 230.0,448.5 220.0,434.5 230.0,420.5 250.0,420.5" fill="#2E9BD6" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="290.0,448.5 280.0,462.5 260.0,462.5 250.0,448.5 260.0,434.5 280.0,434.5" fill="#2E9BD6" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="320.0,434.5 310.0,448.5 290.0,448.5 280.0,434.5 290.0,420.5 310.0,420.5" fill="#2E9BD6" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.6"/><polygon points="167.0,45.5 180.0,33.5 193.0,45.5" fill="#6E2A24" stroke="#1A1410" stroke-width="1.2"/><rect x="168.0" y="45.5" width="24" height="12" rx="2" fill="#A8453C" stroke="#1A1410" stroke-width="1.2"/><rect x="173.0" y="48.5" width="4" height="6" fill="#F4D06A" opacity=".9"/><rect x="183.0" y="48.5" width="4" height="6" fill="#F4D06A" opacity=".9"/><rect x="179.0" y="27.5" width="2" height="7" fill="#3A2A1A"/><polygon points="181.0,27.5 188.0,30.5 181.0,33.5" fill="#6E2A24"/><circle cx="170.0" cy="30.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="170.0" y="32.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">4</text><rect x="203.0" y="46.5" width="14" height="21" rx="2" fill="#8C949E" stroke="#1A1410" stroke-width="1.2"/><polygon points="201.0,46.5 210.0,40.5 219.0,46.5" fill="#5C6675" stroke="#1A1410" stroke-width="1.2"/><rect x="208.0" y="53.5" width="4" height="5" fill="#2A2118" opacity=".7"/><circle cx="200.0" cy="44.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="200.0" y="46.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">2</text><polygon points="110.0,109.5 116.0,91.5 124.0,96.5 131.0,109.5" fill="#8E7A63" stroke="#1A1410" stroke-width="1.2"/><circle cx="126.0" cy="102.5" r="4" fill="#FFC63F" stroke="#7A5200" stroke-width="1"/><circle cx="110.0" cy="86.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="110.0" y="88.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">2</text><polygon points="230.0,100.5 240.0,91.5 250.0,100.5" fill="#782F28" stroke="#1A1410" stroke-width="1.2"/><rect x="231.0" y="100.5" width="18" height="11" rx="2" fill="#B05046" stroke="#1A1410" stroke-width="1.2"/><rect x="237.0" y="104.5" width="6" height="7" fill="#2A2118" opacity=".7"/><circle cx="230.0" cy="86.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="230.0" y="88.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">3</text><polygon points="260.0,142.5 270.0,133.5 280.0,142.5" fill="#782F28" stroke="#1A1410" stroke-width="1.2"/><rect x="261.0" y="142.5" width="18" height="11" rx="2" fill="#B05046" stroke="#1A1410" stroke-width="1.2"/><rect x="267.0" y="146.5" width="6" height="7" fill="#2A2118" opacity=".7"/><circle cx="260.0" cy="128.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="260.0" y="130.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">2</text><polygon points="137.0,283.5 150.0,271.5 163.0,283.5" fill="#6E747C" stroke="#1A1410" stroke-width="1.2"/><rect x="138.0" y="283.5" width="24" height="12" rx="2" fill="#9AA0A8" stroke="#1A1410" stroke-width="1.2"/><rect x="143.0" y="286.5" width="4" height="6" fill="#F4D06A" opacity=".9"/><rect x="153.0" y="286.5" width="4" height="6" fill="#F4D06A" opacity=".9"/><rect x="149.0" y="265.5" width="2" height="7" fill="#3A2A1A"/><polygon points="151.0,265.5 158.0,268.5 151.0,271.5" fill="#6E747C"/><circle cx="140.0" cy="268.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="140.0" y="270.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">1</text><rect x="203.0" y="298.5" width="14" height="21" rx="2" fill="#9AA0A8" stroke="#1A1410" stroke-width="1.2"/><polygon points="201.0,298.5 210.0,292.5 219.0,298.5" fill="#6E747C" stroke="#1A1410" stroke-width="1.2"/><rect x="208.0" y="305.5" width="4" height="5" fill="#2A2118" opacity=".7"/><circle cx="200.0" cy="296.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="200.0" y="298.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">1</text><polygon points="167.0,353.5 180.0,341.5 193.0,353.5" fill="#2A5A7C" stroke="#1A1410" stroke-width="1.2"/><rect x="168.0" y="353.5" width="24" height="12" rx="2" fill="#3F7FA8" stroke="#1A1410" stroke-width="1.2"/><rect x="173.0" y="356.5" width="4" height="6" fill="#F4D06A" opacity=".9"/><rect x="183.0" y="356.5" width="4" height="6" fill="#F4D06A" opacity=".9"/><rect x="179.0" y="335.5" width="2" height="7" fill="#3A2A1A"/><polygon points="181.0,335.5 188.0,338.5 181.0,341.5" fill="#2A5A7C"/><circle cx="170.0" cy="338.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="170.0" y="340.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">5</text><polygon points="110.0,333.5 116.0,315.5 124.0,320.5 131.0,333.5" fill="#8E7A63" stroke="#1A1410" stroke-width="1.2"/><circle cx="126.0" cy="326.5" r="4" fill="#FFC63F" stroke="#7A5200" stroke-width="1"/><circle cx="110.0" cy="310.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="110.0" y="312.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">3</text><polygon points="200.0,366.5 210.0,357.5 220.0,366.5" fill="#2A4F7C" stroke="#1A1410" stroke-width="1.2"/><rect x="201.0" y="366.5" width="18" height="11" rx="2" fill="#3F6FA8" stroke="#1A1410" stroke-width="1.2"/><rect x="207.0" y="370.5" width="6" height="7" fill="#2A2118" opacity=".7"/><circle cx="200.0" cy="352.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="200.0" y="354.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">4</text><rect x="143.0" y="382.5" width="14" height="21" rx="2" fill="#8C949E" stroke="#1A1410" stroke-width="1.2"/><polygon points="141.0,382.5 150.0,376.5 159.0,382.5" fill="#5C6675" stroke="#1A1410" stroke-width="1.2"/><rect x="148.0" y="389.5" width="4" height="5" fill="#2A2118" opacity=".7"/><circle cx="140.0" cy="380.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="140.0" y="382.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">2</text><polygon points="230.0,380.5 240.0,371.5 250.0,380.5" fill="#2A4F7C" stroke="#1A1410" stroke-width="1.2"/><rect x="231.0" y="380.5" width="18" height="11" rx="2" fill="#3F6FA8" stroke="#1A1410" stroke-width="1.2"/><rect x="237.0" y="384.5" width="6" height="7" fill="#2A2118" opacity=".7"/><circle cx="230.0" cy="366.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="230.0" y="368.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">3</text><polygon points="80.0,394.5 90.0,385.5 100.0,394.5" fill="#2A4F7C" stroke="#1A1410" stroke-width="1.2"/><rect x="81.0" y="394.5" width="18" height="11" rx="2" fill="#3F6FA8" stroke="#1A1410" stroke-width="1.2"/><rect x="87.0" y="398.5" width="6" height="7" fill="#2A2118" opacity=".7"/><circle cx="80.0" cy="380.5" r="5.5" fill="#14181D" fill-opacity=".9"/><text x="80.0" y="382.9" font-size="6.5" font-weight="700" fill="#FFD75E" text-anchor="middle" font-family="sans-serif">2</text><circle cx="145.0" cy="142.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="145.0" cy="142.5" r="1.8" fill="#FFF0B8"/><text x="151.0" y="145.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">25?</text><circle cx="85.0" cy="198.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="85.0" cy="198.5" r="1.8" fill="#FFF0B8"/><text x="91.0" y="201.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">25</text><circle cx="115.0" cy="212.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="115.0" cy="212.5" r="1.8" fill="#FFF0B8"/><text x="121.0" y="215.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">50</text><circle cx="175.0" cy="240.5" r="4.6" fill="#D8DCE4" stroke="#7A828E" stroke-width="1"/><text x="181.0" y="243.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#5A6270" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">100</text><circle cx="235.0" cy="212.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="235.0" cy="212.5" r="1.8" fill="#FFF0B8"/><text x="241.0" y="215.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">250</text><circle cx="265.0" cy="282.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="265.0" cy="282.5" r="1.8" fill="#FFF0B8"/><text x="271.0" y="285.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">25</text><circle cx="85.0" cy="310.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="85.0" cy="310.5" r="1.8" fill="#FFF0B8"/><text x="91.0" y="313.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">50</text><circle cx="265.0" cy="338.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="265.0" cy="338.5" r="1.8" fill="#FFF0B8"/><text x="271.0" y="341.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">25?</text><circle cx="115.0" cy="408.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="115.0" cy="408.5" r="1.8" fill="#FFF0B8"/><text x="121.0" y="411.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">100</text><circle cx="205.0" cy="422.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="205.0" cy="422.5" r="1.8" fill="#FFF0B8"/><text x="211.0" y="425.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">50</text><circle cx="235.0" cy="324.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="235.0" cy="324.5" r="1.8" fill="#FFF0B8"/><text x="241.0" y="327.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">250</text><circle cx="55.0" cy="240.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="55.0" cy="240.5" r="1.8" fill="#FFF0B8"/><text x="61.0" y="243.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">25</text><circle cx="295.0" cy="212.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="295.0" cy="212.5" r="1.8" fill="#FFF0B8"/><text x="301.0" y="215.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">50</text><circle cx="145.0" cy="450.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="145.0" cy="450.5" r="1.8" fill="#FFF0B8"/><text x="151.0" y="453.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">250</text><circle cx="205.0" cy="198.5" r="4.6" fill="#FFC63F" stroke="#8A5600" stroke-width="1"/><circle cx="205.0" cy="198.5" r="1.8" fill="#FFF0B8"/><text x="211.0" y="201.5" font-size="8.6" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.4" paint-order="stroke" font-family="sans-serif">25?</text><ellipse cx="150.0" cy="204.5" rx="5" ry="2" fill="#000" opacity=".25"/><rect x="146.5" y="197.5" width="7" height="7.5" rx="2.4" fill="#8E3A34" stroke="#1A1410" stroke-width=".9"/><circle cx="150.0" cy="194.5" r="2.9" fill="#F0E2C8" stroke="#1A1410" stroke-width=".9"/><polygon points="147.4,205.5 152.6,205.5 150.0,208.1" fill="#8E3A34"/><text x="150.0" y="187.5" font-size="7.4" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.2" paint-order="stroke" text-anchor="middle" font-family="sans-serif">20</text><ellipse cx="120.0" cy="218.5" rx="5" ry="2" fill="#000" opacity=".25"/><rect x="116.5" y="211.5" width="7" height="7.5" rx="2.4" fill="#8E3A34" stroke="#1A1410" stroke-width=".9"/><circle cx="120.0" cy="208.5" r="2.9" fill="#F0E2C8" stroke="#1A1410" stroke-width=".9"/><polygon points="117.4,219.5 122.6,219.5 120.0,222.1" fill="#8E3A34"/><text x="120.0" y="201.5" font-size="7.4" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.2" paint-order="stroke" text-anchor="middle" font-family="sans-serif">20</text><ellipse cx="180.0" cy="162.5" rx="5" ry="2" fill="#000" opacity=".25"/><rect x="176.5" y="155.5" width="7" height="7.5" rx="2.4" fill="#8E3A34" stroke="#1A1410" stroke-width=".9"/><circle cx="180.0" cy="152.5" r="2.9" fill="#F0E2C8" stroke="#1A1410" stroke-width=".9"/><polygon points="177.4,163.5 182.6,163.5 180.0,166.1" fill="#8E3A34"/><ellipse cx="150.0" cy="316.5" rx="5" ry="2" fill="#000" opacity=".25"/><rect x="146.5" y="309.5" width="7" height="7.5" rx="2.4" fill="#2F6B2A" stroke="#1A1410" stroke-width=".9"/><circle cx="150.0" cy="306.5" r="2.9" fill="#F0E2C8" stroke="#1A1410" stroke-width=".9"/><polygon points="147.4,317.5 152.6,317.5 150.0,320.1" fill="#2F6B2A"/><ellipse cx="180.0" cy="302.5" rx="5" ry="2" fill="#000" opacity=".25"/><rect x="176.5" y="295.5" width="7" height="7.5" rx="2.4" fill="#2F6B2A" stroke="#1A1410" stroke-width=".9"/><circle cx="180.0" cy="292.5" r="2.9" fill="#F0E2C8" stroke="#1A1410" stroke-width=".9"/><polygon points="177.4,303.5 182.6,303.5 180.0,306.1" fill="#2F6B2A"/><ellipse cx="210.0" cy="344.5" rx="5" ry="2" fill="#000" opacity=".25"/><rect x="206.5" y="337.5" width="7" height="7.5" rx="2.4" fill="#2F6B2A" stroke="#1A1410" stroke-width=".9"/><circle cx="210.0" cy="334.5" r="2.9" fill="#F0E2C8" stroke="#1A1410" stroke-width=".9"/><polygon points="207.4,345.5 212.6,345.5 210.0,348.1" fill="#2F6B2A"/><text x="210.0" y="327.5" font-size="7.4" font-weight="800" fill="#FFFFFF" stroke="#1B2028" stroke-width="2.2" paint-order="stroke" text-anchor="middle" font-family="sans-serif">10</text><ellipse cx="120.0" cy="358.5" rx="5" ry="2" fill="#000" opacity=".25"/><rect x="116.5" y="351.5" width="7" height="7.5" rx="2.4" fill="#2F6B2A" stroke="#1A1410" stroke-width=".9"/><circle cx="120.0" cy="348.5" r="2.9" fill="#F0E2C8" stroke="#1A1410" stroke-width=".9"/><polygon points="117.4,359.5 122.6,359.5 120.0,362.1" fill="#2F6B2A"/></svg></div>
+
+      <div class="bbar">
+        <div class="cam"><i></i><span>镜头复位</span></div>
+        <span class="goldp"><s></s>27</span>
+        <span class="emote"><b></b><b></b><b></b></span>
+        <span class="skill">
+          <svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>07</em>对局</h3>
+    <p class="from">对位实机：时间剩余 → 双方名牌 → 双耐久条 → 奖杯/建筑计数 → 9 × 16 战场 → 镜头复位 / 金币 / 聊天 / 神器</p>
+    <ul>
+      <li>顶部四段式：正中「时间剩余 + 大数字」，左侧玩家的名牌是深蓝圆角带边框，敌方只留名字与头像，两边不对称但等高。</li>
+      <li>耐久条各占左右半屏、<b>从中缝向外</b>排布，条面带等距刻度；奖杯数压在条的外端，建筑计数掉到条下方，形成「血量在上、战绩在下」的阅读顺序。</li>
+      <li>战场固定 <b>9 列 × 16 行 = 144 格</b>，下半屏为主战场：红方占上 6 行、绿方占下 10 行，水中与边界留出绕行通道。</li>
+      <li>地图上的资源价不用白底圆片，改为<b>金币图标 + 数字</b>直接贴在地块，色块越深说明档位越高（25 / 50 / 100 / 250 + 问号）。</li>
+      <li>左下角相机键带「镜头复位」文字，金币胶囊 27 压在它下方；右下角是白色「…」聊天钮与带锁的圆形神器钮，两者不与其他 UI 对齐。</li>
+      <li>左侧还有个小蓝色书册图标（战报 / 建造速查），这是实机里唯一一个「非战斗」入口，位置固定不参与缩圈。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 08 结算 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone win">
+      <div class="hall"></div>
+      <div class="arch b"></div>
+      <div class="arch"></div>
+      <div class="carpet"></div>
+      <div class="stairs"><i style="bottom:0;width:206px;"></i><i style="bottom:12px;width:178px;"></i><i style="bottom:24px;width:150px;"></i></div>
+
+      <div class="sash"></div>
+      <div class="wing l"></div>
+      <div class="wing r"></div>
+      <div class="emblem"><span class="dragon"></span></div>
+      <div class="ribbon"><b>MVP</b><strong>胜利</strong></div>
+
+      <div class="statcards">
+        <div class="sc">
+          <span class="hd">段位</span>
+          <span class="ic rank"></span>
+          <b>+20</b>
+          <span class="pb"><i style="width:58%"></i><em>58/100</em></span>
+        </div>
+        <div class="sc">
+          <span class="hd">奖杯</span>
+          <span class="ic cup"></span>
+          <b>+3</b>
+          <span class="pb"><i style="width:36%"></i><em>9/25</em></span>
+        </div>
+      </div>
+
+      <div class="divider"><i></i><span>奖励</span><i></i></div>
+
+      <div class="rewards" style="gap:12px;">
+        <div class="rw g"><b><s></s>5</b></div>
+        <div class="rw p"><b>1</b></div>
+        <div class="rw b" style="background:linear-gradient(160deg,#8FD0F0,#2E6FA8);"><b>30</b></div>
+        <div class="rw o"><b>×1</b><em>×1</em></div>
+      </div>
+
+      <div class="packbar">
+        <span class="pv"><i>+8</i></span>
+        <span class="px"></span>
+        <span class="px a"></span>
+        <div class="ptxt"><b>胜利礼包</b><span>可用 8/8</span></div>
+        <button class="pbtn">领取</button>
+      </div>
+
+      <button class="cont">点击继续</button>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>08</em>结算（胜利）</h3>
+    <p class="from">对位实机：殿堂背景 → 金翼徽章 + MVP 绶带 → 段位/奖杯双卡 → 奖励四格 → 胜利礼包条 → 点击继续</p>
+    <ul>
+      <li>结算不做弹窗，而是整屏场景：拱门、石柱、红毯与台阶，让一局的收尾有分量，也方便后续接 MVP 演出。</li>
+      <li>奖励位固定<b>四格</b>：金币、宝石、蓝宝石、宝箱，右上角挂 ×N；不足四件时保留暗格占位，避免下方按钮跳动。</li>
+      <li>奖励下方新增一条紫色<b>胜利礼包</b>横条：左侧是礼包本体加「+8」角标，右侧是金色「领取」与「可用 8/8」，与结算分开计次。</li>
+      <li>底部只有一个「点击继续」，杜绝结算页出现第二个平级按钮导致误触。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 09 竞技场升级 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone upg">
+      <div class="rays"></div>
+      <div class="badge"><b>2</b><em>▲</em></div>
+      <div class="tt">升级</div>
+      <div class="lvline"><span>1</span><i></i><span>2</span></div>
+      <div class="lvbar"></div>
+      <div class="rw-title">奖励</div>
+      <div class="cardstack"><i class="l"></i><i class="r"></i><i class="c">?</i></div>
+      <div class="rwname">新卡</div>
+      <button class="goldbtn">领取</button>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>09</em>竞技场升级</h3>
+    <p class="from">对位实机：放射光 → 段位徽章 + 上箭头 → 升级 → 1→2 → 奖励 → 新卡 → 领取</p>
+    <ul>
+      <li>整屏只有一个焦点：段位徽章。徽章用十二边形、青色渐变，右上角挂绿色▲表示「涨了」，字号是全屏最大。</li>
+      <li>「升级」与「1 → 2」两行承担因果说明，中间用渐变细线断开，不做进度条——晋级不是填充过程，是跨档。</li>
+      <li>奖励区只展示<b>一张新卡</b>，用三张叠卡（中间带问号）暗示盲盒感，抽完再翻牌到下一屏。</li>
+      <li>「领取」是唯一金色按钮，与结算页的金按钮同形，保证「金色 = 领取」这个全局约定。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 10 新卡揭晓 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone newc">
+      <h5>新卡</h5>
+      <div class="glowring"></div>
+
+      <div class="gob">
+        <span class="ear l"></span><span class="ear r"></span>
+        <span class="head"></span>
+        <span class="eye l"></span><span class="eye r"></span>
+        <span class="mouth"></span>
+        <span class="body"></span>
+        <span class="arm l"></span><span class="arm r"></span>
+        <span class="blade"></span>
+        <span class="bomb"></span>
+      </div>
+
+      <div class="ntags">
+        <span class="ntag hex"><i></i>远程</span>
+        <span class="ntag cir"><i></i>兽人</span>
+      </div>
+
+      <div class="cardpanel">
+        <h6>哥布林</h6>
+        <div class="rare">普通 · 卡牌</div>
+        <div class="sgrid">
+          <div class="row"><i></i><span class="k">建筑血量</span><span class="v">210</span><span class="d">+90</span></div>
+          <div class="row"><i></i><span class="k">生产时间</span><span class="v">7</span><span class="d"></span></div>
+          <div class="row"><i></i><span class="k">攻击力</span><span class="v">6</span><span class="d">+7</span></div>
+          <div class="row"><i></i><span class="k">单位血量</span><span class="v">70</span><span class="d">+30</span></div>
+          <div class="row"><i></i><span class="k">速度</span><span class="v">2.4</span><span class="d"></span></div>
+          <div class="row"><i></i><span class="k">攻击范围</span><span class="v">1</span><span class="d"></span></div>
+        </div>
+      </div>
+
+      <div class="cont-t">点击继续</div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>10</em>新卡揭晓</h3>
+    <p class="from">对位实机：新卡标题 → 立绘（绿色放射底）→ 定位标签 → 蓝色属性面板 → 点击继续</p>
+    <ul>
+      <li>标题「新卡」用金字白描边、字距拉到 6px，是系列抽卡统一样式，与结算的「MVP」不冲突。</li>
+      <li>立绘压在绿色放射光上，越稀有色越贵——普通绿、稀有蓝、史诗紫、传说金，光色和卡框色同一套。</li>
+      <li>立绘左下两枚标签：六边形放<b>攻击类型</b>（近战 / 远程），圆角放<b>族裔</b>（人类 / 兽人 / 亡灵…），全局只有这两个标签形。</li>
+      <li>属性面板与卡牌详情同构（六格、两列、绿字增益），只是去掉技能与升级按钮，换成底部「点击继续」。</li>
+    </ul>
+  </figcaption>
+</section>
+
+<!-- ================= 11 卡组 · 替换卡牌 ================= -->
+<section class="shot">
+  <div class="phone-wrap">
+    <div class="phone deck deck2">
+      <div class="brandbar"></div>
+      <div class="resrow" style="top:3px;">
+        <span class="res four"><i class="i-wood"></i>3</span>
+        <span class="res four"><i class="i-gem"></i>64</span>
+        <span class="res four"><i class="i-gold"></i>100</span>
+        <span class="res four"><i class="i-dia"></i>1300</span>
+      </div>
+
+      <div class="deckhead">
+        <span class="tt">牌组</span>
+        <span class="dtabs"><b class="on">1</b><b class="sel">2</b><b>3</b><b>4</b><b>5</b></span>
+        <span class="rec">推荐阵容</span>
+      </div>
+
+      <div class="d2grid" style="top:66px;">
+        <div class="d2card sm" style="--rc:#6CBF4A">
+          <span class="idx">1</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#8A7A5E,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/4</span>
+        </div>
+        <div class="d2card sm" style="--rc:#6CBF4A">
+          <span class="idx">2</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#8A5E3E,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">3/4</span>
+        </div>
+        <div class="d2card sm" style="--rc:#6CBF4A">
+          <span class="idx">3</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#5E7A8A,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/5</span>
+        </div>
+        <div class="d2card sm" style="--rc:#4A9BE0">
+          <span class="idx">4</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#4A7A9E,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/6</span>
+        </div>
+        <div class="d2card sm" style="--rc:#4A9BE0">
+          <span class="idx">5</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#5E6E96,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">1/6</span>
+        </div>
+        <div class="d2card sm" style="--rc:#A45FD8">
+          <span class="idx">6</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#7A5EA8,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/8</span>
+        </div>
+        <div class="d2card sm" style="--rc:#F0B429">
+          <span class="idx">7</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#A8823E,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">0/10</span>
+        </div>
+        <div class="d2card sm" style="--rc:#4A9BE0">
+          <span class="idx">8</span>
+          <div class="art" style="background:radial-gradient(circle at 50% 82%,rgba(255,255,255,.22),transparent 60%),linear-gradient(180deg,#5E7E96,#242756)"></div>
+          <span class="sil"></span>
+          <span class="lv">等级 1</span>
+          <span class="fr">2/6</span>
+        </div>
+      </div>
+
+      <div class="powerbar" style="top:250px;">
+        <span class="k">战力</span><b>10172</b><span class="seal"></span>
+        <span class="pi"><span><i></i>3</span><span><i></i>3</span><span><i></i>1</span><span><i></i>4</span></span>
+      </div>
+
+      <div class="swappanel">
+        <h4>选择一张卡替换</h4>
+        <div class="swaprow">
+          <span class="uparrow"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6"/></svg></span>
+          <div class="pick">
+            <div class="art" style="background:radial-gradient(circle at 50% 80%,rgba(200,255,190,.3),transparent 62%),linear-gradient(180deg,#4E8A5E,#232A56)"></div>
+            <span class="sil"></span>
+            <span class="lv">等级 3</span>
+            <span class="fr">0/16</span>
+          </div>
+          <span class="xbtn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        </div>
+        <div class="deco">
+          <i class="n"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v7l-4 2v-9z"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><path d="M6 6h12M6 12h8M6 18h4"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>
+          <i><svg viewBox="0 0 24 24"><path d="M12 6v7M12 17h.01"/></svg></i>
+        </div>
+      </div>
+
+      <div class="nav nav2">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>商店</span>
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2200" stroke-width="2"><rect x="4" y="6" width="10" height="13" rx="2"/><path d="M9 4h10v13"/></svg>卡牌</span>
+        <span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2.4"><path d="M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6"/></svg>战斗</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M4 20V10h4v10M10 20V6h4v14M16 20v-8h4v8"/></svg>领地</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="#B9B4DC" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>排名</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    <h3><em>11</em>卡组 · 替换卡牌</h3>
+    <p class="from">对位实机：卡组列表 → 解锁位上下箭头 → 待替换卡 → 取消按钮 → 底部动作条</p>
+    <ul>
+      <li>替换态不是新开页面，而是<b>在卡组页下半屏升起一块浅紫面板</b>，上半的八张卡仍然可见，玩家能一边看阵容一边挑卡。</li>
+      <li>面板里只有三件东西：<b>向上的绿箭头</b>（翻到上一张）、<b>当前待替换的卡</b>（居中放大，带等级与碎片）、<b>红色 ✕</b>（取消）。箭头与 ✕ 分居左右两侧，是唯一可点区域。</li>
+      <li>待替换卡比卡组里的卡更大、带绿色稀有度框和外发光，明确「这张会被换掉」，不靠颜色文案提示。</li>
+      <li>面板底部留一条浅色动作条，放筛选 / 排序 / 详情 / 提示四个入口，未解锁时灰掉。</li>
+      <li>底部「卡牌」页签在这里换成<b>金色实心底 + 深色图标</b>，与卡组页的描边态区分：一个是浏览，一个是编辑中。</li>
+    </ul>
+  </figcaption>
+</section>
+
+</div>
+
+<footer>
+  说明：十一张界面按实机截图重画，布局、分区与信息密度对位；建筑、兵种立绘以色块与几何体占位，用于锁定位置、层级与交互，正式美术替换后布局不变。尺寸按 1080 × 1920 基准等比缩到 360 × 640 展示。
+</footer>
+
+</div>
+</body>
+</html>

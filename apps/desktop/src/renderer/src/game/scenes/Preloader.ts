@@ -1,6 +1,7 @@
 /**
  * [INPUT]: 依赖 phaser 的 Scene 基类，依赖 @repo/core-game 的 PLAYER_FRAME_RATE/PLAYER_SIZE/ENEMY_SIZE，
- *          依赖 ../../assets 的精灵图与音效、../objects/Player 的 PLAYER_ANIM 动画键、../constants 的 ASSET/SCENE/SOUND
+ *          依赖 ../../assets 的精灵图/音效/城主争锋浮空城主视觉与胜利背景、../objects/Player 的 PLAYER_ANIM 动画键、
+ *          ../constants 的 ASSET/SCENE/SOUND
  * [OUTPUT]: 对外提供 Preloader 场景类
  * [POS]: scenes 的资源加载阶段，带进度条。顺便注册玩家动画——帧率与切图尺寸取自共享常量而非写死，
  *        确保动画时序与服务端的攻击时序同源
@@ -12,6 +13,8 @@ import enemy from '../../assets/evil-dude.png';
 import player from '../../assets/muscle-duck-sprite.png';
 import punch from '../../assets/punch.mp3';
 import enemyHit from '../../assets/wilhelm-scream.mp3';
+import siegeVictory from '../../assets/siege-victory.jpg';
+import siegeCastle from '../../assets/siege-castle.jpg';
 import { PLAYER_ANIM } from '../objects/Player';
 import { ASSET, SCENE, SOUND } from '../constants';
 
@@ -63,6 +66,8 @@ export class Preloader extends Phaser.Scene {
     });
     this.load.audio(SOUND.PUNCH, punch);
     this.load.audio(SOUND.ENEMY_HIT, enemyHit);
+    this.load.image(ASSET.SIEGE_VICTORY, siegeVictory);
+    this.load.image(ASSET.SIEGE_CASTLE, siegeCastle);
   }
 
   create() {

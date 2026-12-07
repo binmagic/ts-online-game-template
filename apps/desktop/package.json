@@ -20,6 +20,7 @@
     "generate:app-icons": "cp ../web/public/pwa-512x512.png ./resources/icon.png && cp ../web/public/pwa-512x512.png ./build/icon.png",
     "check-types": "tsc --build",
     "dev": "electron-vite dev",
+    "dev:siege": "vite --config vite.preview.config.ts",
     "preview": "electron-vite preview",
     "build": "electron-vite build",
     "build:win": "electron-builder --win",

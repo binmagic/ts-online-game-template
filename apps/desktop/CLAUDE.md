@@ -16,6 +16,7 @@ Electron 游戏客户端，也是**唯一运行游戏的 app**（Phaser 与 Coly
 - `src/renderer/`: React + Phaser 渲染进程。见 `src/renderer/src/` 的 L2。
 - `test/`: Vitest 导入冒烟测试（无 jsdom，不能写渲染断言）。
 - `electron.vite.config.ts`: 三个独立 bundle——main / preload / renderer（dev 端口 4202）。
+- `vite.preview.config.ts` + `dev:siege`: 只起 renderer 的 Vite 预览，不启 Electron、不读后端 env，直接服务 `src/renderer/siege.html`（城主争锋单机试玩）。给美术与策划在没有账号/数据库的机器上跑棋盘。
 - `electron-builder.yml`: 打包与签名配置（含 Windows Azure 签名字段）。
 - `tsconfig.json` + `tsconfig.node.json` + `tsconfig.web.json`: project references 结构。因此本包 `check-types` 是 **`tsc --build`**，不是其他包的 `--noEmit`。
 - `codegen.ts`: GraphQL codegen，操作名前缀 `Desktop_`。

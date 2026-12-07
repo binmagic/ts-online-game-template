@@ -4,7 +4,7 @@
 
 ## 职责
 
-客户端的有状态逻辑层。每个系统 `constructor(private scene: Game) {}` 注入场景，自己管生命周期（必须有 `destroy()`），由 `Game` 场景编排调用时机。系统间不互相 new，需要串联时经场景。
+客户端的有状态逻辑层。旧版多人系统 `constructor(private scene: Game) {}` 注入 Game 场景；城主争锋的两个渲染系统只依赖 `Phaser.Scene` 与传入的容器，不绑定具体场景。每个系统自己管生命周期（必须有 `destroy()`），系统间不互相 new，需要串联时经场景。
 
 ## 成员清单
 
@@ -13,7 +13,9 @@
 - `PlayerSystem.ts`: 本地玩家的预测与对账。保存 `pendingInputs` 队列，服务端状态**排队延后**到下一个 fixed tick 开头才结算（`pendingReconciliation`）；对账只认 `lastProcessedInputSeq`，丢弃已确认输入后从权威坐标重放剩余输入，仅在结果不符时 `forceMove`。渲染插值按 `alpha = elapsedTime / FIXED_TIME_STEP`，一帧跑多 tick 时钉成 1 跳过插值。
 - `RemotePlayerSystem.ts`: 其他玩家，**不做预测**。只把服务端值存成 `serverX/serverY/...` 快照，每帧朝它 lerp（速率与帧率无关）。
 - `EnemySystem.ts`: 敌人，同样是快照 + lerp，无预测。
-- `UISystem.ts`: 游戏内 HUD——地图边框与背景、相机边界、离开提示、远程玩家列表，并持有 FPS 与 Ping 显示。它在每次 `setupStateListeners` 时重建，故由场景保存为可选字段。
+- `UISystem.ts`: 旧版多人擂台 HUD——地图边框与背景、相机边界、离开提示、远程玩家列表，并持有 FPS 与 Ping 显示。它在每次 `setupStateListeners` 时重建，故由场景保存为可选字段。
+- `SiegeView.ts`: 城主争锋战场渲染器。地形静态层用「地形/归属/标记/建筑」签名判断是否重绘，建筑与单位各一层，事件特效一层；只读 `SiegeMatch`，不碰任何规则。点击命中交给 core-game 的 `pixelToHex`；飞行单位带金色翼标，复活与号角事件在这里做浮动反馈。
+- `SiegeHud.ts`: 城主争锋三段式 HUD 与结算遮罩。顶部状态条含阶段提示，底部金币（含矿等级换算）、选中信息、拆除/号角/返回按钮、胜败面板；数值刷新节流到 100ms。按钮只回调意图，规则执行由 Siege 场景转给 core-game。
 
 ## 不变量
 
